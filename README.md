@@ -11,10 +11,6 @@
 
 本项目基于 **AgentQuack（[@agentquackyt](https://github.com/agentquackyt)）** 的 [Anno117Calculator](https://github.com/agentquackyt/Anno117Calculator) 二次开发：
 
-- 原项目仓库：<https://github.com/agentquackyt/Anno117Calculator>
-- 原项目在线站点：<https://anno-calculator.org/>
-- 原项目作者：AgentQuack
-
 本项目沿用原项目的页面基础、生产链/物品数据与图标资源，并在此基础上扩展了存档解析、岛屿供需、航运估算、航线审计、供需联动、到货预警、多语言与皮肤等功能。GitHub 上本项目是独立仓库，并非原仓库的 fork；原项目代码与整理的数据版权归原作者所有。
 
 ### 参考与依赖
