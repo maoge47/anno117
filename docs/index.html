@@ -79,10 +79,6 @@
     <header>
         <img src="./assets/images/logo_small.png" alt="Anno 117 Logo">
         <h1 style="display: none;" data-i18n="Anno 117 Production Calculator">Anno 117 Production Calculator</h1>
-        <button id="region-toggle-btn" class="region-toggle-btn" aria-label="Toggle Region" data-i18n-aria-label="Toggle Region">
-            <img src="./assets/icons/latium.webp" alt="Region Icon" class="region-icon">
-            <span class="region-text" data-i18n="Latium">Latium</span>
-        </button>
         <div id="skin-picker-root"></div>
         <button id="lang-toggle" class="lang-button" aria-label="Switch language" data-i18n-aria-label="Switch language">中文</button>
     </header>
@@ -129,6 +125,12 @@
         </section>
 
         <section id="calculator-page" class="calculator-section hidden">
+            <div class="calculator-toolbar">
+                <button id="region-toggle-btn" class="region-toggle-btn" aria-label="Toggle Region" data-i18n-aria-label="Toggle Region">
+                    <img src="./assets/icons/latium.webp" alt="Region Icon" class="region-icon">
+                    <span class="region-text" data-i18n="Latium">Latium</span>
+                </button>
+            </div>
             <div class="calculator-layout">
                 <div id="selection-container">
                     <h3 data-i18n="Select a Good">Select a Good</h3>

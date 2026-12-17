@@ -183,16 +183,23 @@ main {
 
 .calculator-section {
   display: flex;
-  flex-direction: row;
-  gap: 1rem;
+  flex-direction: column;
+  gap: 0.5rem;
   height: 100%;
   overflow: auto;
+}
+
+.calculator-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  flex: 0 0 auto;
 }
 
 .calculator-layout {
   display: grid;
   gap: 1rem;
-  height: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow: auto;
   width: 100%;
 }
@@ -999,6 +1006,10 @@ main {
     flex-direction: column;
     overflow: visible;
     height: auto;
+  }
+
+  .calculator-toolbar {
+    justify-content: flex-start;
   }
 
   .calculator-layout {
