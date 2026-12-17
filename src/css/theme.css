@@ -1870,6 +1870,13 @@ main {
   opacity: 0.75;
 }
 
+/* In the building table the breakdown must line up with the number above it. */
+.save-analysis-table td.existing-cell .existing-by-island,
+.save-analysis-table td.planned-cell .existing-by-island {
+  width: 100%;
+  max-width: 100%;
+}
+
 .save-analysis-table .difference-shortage {
   color: var(--danger);
   font-weight: 600;
