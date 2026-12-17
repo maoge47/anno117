@@ -12,6 +12,16 @@ const ROOT = import.meta.dirname;
 const SHARED_ANALYSIS_DIR = path.join(ROOT, ".shared");
 const SHARED_ANALYSIS_FILE = path.join(SHARED_ANALYSIS_DIR, "save-analysis.json");
 
+// Load .env (e.g. CHECK_PRECOMMIT) without extra dependencies. tsx does not
+// load it automatically; process.loadEnvFile needs Node 20.12+.
+if (typeof process.loadEnvFile === "function") {
+    try {
+        process.loadEnvFile(path.join(ROOT, ".env"));
+    } catch {
+        // no .env file — defaults apply
+    }
+}
+
 function color(hex: string): string {
     const n = parseInt(hex.slice(1), 16);
     return `\x1b[38;2;${(n >> 16) & 255};${(n >> 8) & 255};${n & 255}m`;

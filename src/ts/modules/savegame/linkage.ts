@@ -293,28 +293,39 @@ export function computeSupplyRouteLinkage(input: SupplyRouteLinkageInput): Suppl
         || a.destIslandId.localeCompare(b.destIslandId));
 
     // -----------------------------------------------------------------------
-    // Index island good rows for matching by English good name.
+    // Index island good rows by product GUID (robust) with an English-name
+    // fallback for rows whose demand data carries no product GUID.
     // -----------------------------------------------------------------------
+    const goodRowByIslandGuid = new Map<string, { island: IslandBalanceRow; row: IslandGoodRow }>();
     const goodRowByIslandGood = new Map<string, { island: IslandBalanceRow; row: IslandGoodRow }>();
     for (const island of input.islands) {
         for (const row of island.goods) {
-            const key = `${island.islandId}|${normalizeGoodName(row.name)}`;
-            if (!goodRowByIslandGood.has(key)) goodRowByIslandGood.set(key, { island, row });
+            if (row.productGuid) {
+                const guidKey = `${island.islandId}|${row.productGuid}`;
+                if (!goodRowByIslandGuid.has(guidKey)) goodRowByIslandGuid.set(guidKey, { island, row });
+            }
+            const nameKey = `${island.islandId}|${normalizeGoodName(row.name)}`;
+            if (!goodRowByIslandGood.has(nameKey)) goodRowByIslandGood.set(nameKey, { island, row });
         }
     }
-    const lookupGoodRow = (islandId: string, goodName: string) =>
-        goodRowByIslandGood.get(`${islandId}|${normalizeGoodName(goodName)}`);
+    const lookupGoodRow = (islandId: string, goodName: string, productGuid?: number) => {
+        if (productGuid !== undefined) {
+            const byGuid = goodRowByIslandGuid.get(`${islandId}|${productGuid}`);
+            if (byGuid) return byGuid;
+        }
+        return goodRowByIslandGood.get(`${islandId}|${normalizeGoodName(goodName)}`);
+    };
 
     // Reverse check on every leg: does the source really have a surplus and
     // does the destination really have a shortage?
     for (const leg of legs) {
-        const sourceEntry = lookupGoodRow(leg.sourceIslandId, leg.goodNameEn);
+        const sourceEntry = lookupGoodRow(leg.sourceIslandId, leg.goodNameEn, leg.productGuid);
         if (sourceEntry) {
             leg.sourceBalancePerMinute = sourceEntry.row.balancePerMinute;
             leg.sourceHasSurplus = sourceEntry.row.balancePerMinute > EPS;
             if (!leg.sourceHasSurplus) leg.issues.push("sourceNoSurplus");
         }
-        const destEntry = lookupGoodRow(leg.destIslandId, leg.goodNameEn);
+        const destEntry = lookupGoodRow(leg.destIslandId, leg.goodNameEn, leg.productGuid);
         if (destEntry) {
             leg.destBalancePerMinute = destEntry.row.balancePerMinute;
             leg.destHasDeficit = destEntry.row.balancePerMinute < -EPS;
@@ -333,8 +344,14 @@ export function computeSupplyRouteLinkage(input: SupplyRouteLinkageInput): Suppl
             if (!row.logistics) continue;
             const logistics = row.logistics;
             const goodKey = normalizeGoodName(row.name);
+            // Match route legs by product GUID when known; fall back to the
+            // normalized English name for rows without a product GUID.
+            const legMatchesRow = (leg: LinkageLeg): boolean =>
+                row.productGuid
+                    ? String(leg.productGuid) === row.productGuid
+                    : normalizeGoodName(leg.goodNameEn) === goodKey;
             const candidates = legs.filter((leg) =>
-                leg.destIslandId === island.islandId && normalizeGoodName(leg.goodNameEn) === goodKey);
+                leg.destIslandId === island.islandId && legMatchesRow(leg));
             const surplusSources = new Set(row.sources.map((source) => source.islandId));
             const surplusLegs = candidates.filter((leg) => surplusSources.has(leg.sourceIslandId));
             const recommendedLegs = surplusLegs.filter((leg) => leg.sourceIslandId === logistics.sourceIslandId);
@@ -391,7 +408,7 @@ export function computeSupplyRouteLinkage(input: SupplyRouteLinkageInput): Suppl
                 islandNameZh: island.nameZh,
                 region: island.region,
                 goodId: row.goodId,
-                goodGuid: row.buildingGuid,
+                goodGuid: row.productGuid ?? "",
                 goodName: row.name,
                 deficitPerMinute: row.deficitPerMinute,
                 demandPerMinute: row.demandPerMinute,
@@ -433,22 +450,21 @@ export function computeSupplyRouteLinkage(input: SupplyRouteLinkageInput): Suppl
     // -----------------------------------------------------------------------
     interface AlertGroup {
         destIslandId: string;
-        goodKey: string;
+        productGuid: number;
         legs: LinkageLeg[];
     }
     const alertGroups = new Map<string, AlertGroup>();
     for (const leg of legs) {
         if (leg.roundTripMinutes === null) continue;
-        const goodKey = normalizeGoodName(leg.goodNameEn);
-        const key = `${leg.destIslandId}|${goodKey}`;
-        const group = alertGroups.get(key) ?? { destIslandId: leg.destIslandId, goodKey, legs: [] };
+        const key = `${leg.destIslandId}|${leg.productGuid}`;
+        const group = alertGroups.get(key) ?? { destIslandId: leg.destIslandId, productGuid: leg.productGuid, legs: [] };
         group.legs.push(leg);
         alertGroups.set(key, group);
     }
 
     const alerts: ArrivalAlert[] = [];
     for (const group of alertGroups.values()) {
-        const destEntry = lookupGoodRow(group.destIslandId, group.legs[0]!.goodNameEn);
+        const destEntry = lookupGoodRow(group.destIslandId, group.legs[0]!.goodNameEn, group.productGuid);
         if (!destEntry) continue;
         const { island, row } = destEntry;
         const demand = row.demandPerMinute;
@@ -499,7 +515,7 @@ export function computeSupplyRouteLinkage(input: SupplyRouteLinkageInput): Suppl
             islandNameZh: island.nameZh,
             region: island.region,
             goodId: row.goodId,
-            goodGuid: row.buildingGuid,
+            goodGuid: row.productGuid ?? "",
             goodName: row.name,
             goodNameEn: group.legs[0]!.goodNameEn,
             goodNameZh: group.legs[0]!.goodNameZh,

@@ -143,6 +143,8 @@ export interface IslandGoodRow {
     buildingNameEn: string;
     buildingNameZh: string;
     buildingGuid: string;
+    /** Product asset GUID (from resident demand data); null when the island only produces the good. */
+    productGuid: string | null;
     /** Whether residents consume this good directly (final consumer good). */
     consumable: boolean;
     demandPerMinute: number;
@@ -206,6 +208,8 @@ interface IslandRootDemand {
     region: string;
     goodId: string;
     rate: number;
+    /** Product asset GUID from saveClasses.json; used for GUID-based route matching. */
+    productGuid: string | null;
 }
 
 interface PreparedIsland extends IslandBuildings {
@@ -461,11 +465,13 @@ export async function prepareSaveAnalysis(bytes: Uint8Array): Promise<PreparedSa
                 const existing = demands.get(key);
                 if (existing) {
                     existing.rate += need.rate * residences;
+                    if (!existing.productGuid && need.productGuid) existing.productGuid = need.productGuid;
                 } else {
                     demands.set(key, {
                         region: productionRegion,
                         goodId: need.goodId,
                         rate: need.rate * residences,
+                        productGuid: need.productGuid ?? null,
                     });
                 }
             }
@@ -716,11 +722,13 @@ export function computeAnalysis(
         name: string;
         buildingNameEn: string;
         buildingNameZh: string;
+        productGuid: string | null;
     }
 
     const islandRows: IslandBalanceRow[] = prepared.islands.map((island) => {
         const candidates = new Map<string, IslandCandidate>();
         const demandByGood = new Map<string, number>();
+        const productGuidByGood = new Map<string, string>();
 
         const addCandidate = (goodId: string, entry: RequiredGood, guid?: string): void => {
             const existing = candidates.get(goodId);
@@ -737,11 +745,13 @@ export function computeAnalysis(
                 name: fallbackName,
                 buildingNameEn: buildingName?.en ?? fallbackName,
                 buildingNameZh: buildingName?.zh ?? buildingName?.en ?? fallbackName,
+                productGuid: productGuidByGood.get(goodId) ?? null,
             });
         };
 
         for (const demand of island.rootDemands) {
             demandByGood.set(demand.goodId, (demandByGood.get(demand.goodId) ?? 0) + demand.rate);
+            if (demand.productGuid) productGuidByGood.set(demand.goodId, demand.productGuid);
             const entry = requiredByKey.get(`${demand.region}:${demand.goodId}`);
             if (entry) addCandidate(demand.goodId, entry);
         }
@@ -776,6 +786,7 @@ export function computeAnalysis(
                 buildingNameEn: candidate.buildingNameEn,
                 buildingNameZh: candidate.buildingNameZh,
                 buildingGuid: candidate.node.guid || "",
+                productGuid: candidate.productGuid ?? productGuidByGood.get(goodId) ?? null,
                 consumable: consumableGoods.has(goodId),
                 demandPerMinute,
                 capacityPerMinute,

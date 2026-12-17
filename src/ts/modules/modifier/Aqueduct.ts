@@ -1,6 +1,7 @@
 import type { Goods } from "../../types/Goods";
 import { ModifierRegistry } from "../ModifierRegistry";
 import { AbstractProductionModifier, type ModifierDefinition, type ProductionModifierType, type SettingsSnapshot } from "../ProductionModifier";
+import { SettingsManager } from "../SettingsManager";
 import { URLTools } from "../Utils";
 
 interface AqueductConfig {
@@ -18,6 +19,8 @@ class Aqueduct extends AbstractProductionModifier {
     } as const;
 
     private config: AqueductConfig;
+    /** Set once the shared-URL config has been pushed into SettingsManager. */
+    private urlConfigApplied = false;
 
     constructor() {
         super("aqueduct");
@@ -104,6 +107,12 @@ class Aqueduct extends AbstractProductionModifier {
 
     /** Sync config from SettingsManager and persist to URL. */
     override applySettings(config: SettingsSnapshot): void {
+        // A shared ?aqueduct=... link wins over stored settings on the first
+        // settings pass; afterwards SettingsManager is the source of truth.
+        if (!this.urlConfigApplied) {
+            this.urlConfigApplied = true;
+            if (this.applyUrlConfigOnce()) return;
+        }
         const enabled = this.readSetting(config, Aqueduct.KEYS.enabled, 'aqueductsEnabled');
         this.config = {
             field_irrigation: enabled && this.readSetting(config, Aqueduct.KEYS.fieldIrrigation, 'fieldIrrigation'),
@@ -111,6 +120,28 @@ class Aqueduct extends AbstractProductionModifier {
             hushing: enabled && this.readSetting(config, Aqueduct.KEYS.hushing, 'hushing'),
         };
         this.saveConfig();
+    }
+
+    /**
+     * Pushes a shared ?aqueduct=... param into SettingsManager (which persists
+     * and re-notifies). Returns false when the URL carries no aqueduct param.
+     * The URL encodes only the sub-toggles; any present param implies the
+     * master switch is on, matching what saveConfig() writes.
+     */
+    private applyUrlConfigOnce(): boolean {
+        const param = new URLSearchParams(window.location.search).get(this.configKey);
+        if (!param) return false;
+        const fromUrl = URLTools.fromGetParam(this.configKey, window.location.search, {
+            field_irrigation: false,
+            aqua_arborica: false,
+            hushing: false,
+        });
+        const manager = SettingsManager.getInstance();
+        manager.setSettingValue(Aqueduct.KEYS.enabled, true);
+        manager.setSettingValue(Aqueduct.KEYS.fieldIrrigation, fromUrl.field_irrigation);
+        manager.setSettingValue(Aqueduct.KEYS.aquaArborica, fromUrl.aqua_arborica);
+        manager.setSettingValue(Aqueduct.KEYS.hushing, fromUrl.hushing);
+        return true;
     }
 
     override getVisualModifier(): string | null {
