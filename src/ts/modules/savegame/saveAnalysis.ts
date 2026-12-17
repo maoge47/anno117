@@ -110,6 +110,15 @@ export const SHIP_SLOT_CAPACITY = 50;
 /** Margin applied to the per-cycle demand when sizing the suggested shipment. */
 export const SHIPPING_SURPLUS_MARGIN = 0.1;
 
+/** Chinese numeral used by the island ordinal suffix (岛一, 岛二, ...). */
+function chineseOrdinal(value: number): string {
+    if (value < 1) return "一";
+    if (value < 10) return ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"][value]!;
+    if (value < 20) return `十${value === 10 ? "" : chineseOrdinal(value % 10)}`;
+    if (value < 100) return `${chineseOrdinal(Math.floor(value / 10))}十${value % 10 === 0 ? "" : chineseOrdinal(value % 10)}`;
+    return String(value);
+}
+
 export interface IslandLogisticsAdvice {
     sourceIslandId: string;
     sourceRegion: string;
@@ -168,6 +177,8 @@ export interface IslandBalanceRow {
     balancedCount: number;
     /** Sum of StorageCapacityRegistered on built warehouses of the island (null when unknown). */
     storageCapacity: number | null;
+    /** Last owner-change time in game-relative milliseconds (null when unknown). */
+    ownerChangeTimeMs: number | null;
 }
 
 export interface SaveAnalysisResult {
@@ -409,9 +420,28 @@ export async function prepareSaveAnalysis(bytes: Uint8Array): Promise<PreparedSa
         .filter(([guid, names]) => guid !== "charcoal" && (names.en === "Charcoal Burner" || names.zh === "炭窑"))
         .map(([guid]) => guid);
 
+    // Number islands within each region by their last owner-change time, so a
+    // region switch restarts at 岛一 / Island 1.
+    const islandOrdinals = new Map<string, number>();
+    const islandsByRegion = new Map<string, typeof parsed.islands>();
+    for (const island of parsed.islands) {
+        const group = islandsByRegion.get(island.region) ?? [];
+        group.push(island);
+        islandsByRegion.set(island.region, group);
+    }
+    for (const group of islandsByRegion.values()) {
+        group
+            .slice()
+            .sort((a, b) =>
+                (a.ownerChangeTimeMs ?? Number.POSITIVE_INFINITY) - (b.ownerChangeTimeMs ?? Number.POSITIVE_INFINITY)
+                || (a.areaIds[0] ?? 0) - (b.areaIds[0] ?? 0))
+            .forEach((island, index) => islandOrdinals.set(island.id, index + 1));
+    }
+
     const islands: PreparedIsland[] = parsed.islands.map((island) => {
         const nameEntry = island.nameGuid ? islandNames[island.nameGuid] : undefined;
         const fallbackName = `Island ${island.areaIds[0] ?? island.id}`;
+        const ordinal = islandOrdinals.get(island.id) ?? 1;
 
         // Final goods consumed by the residents of this island, using the same
         // production-region mapping as the regional demand calculation.
@@ -441,8 +471,8 @@ export async function prepareSaveAnalysis(bytes: Uint8Array): Promise<PreparedSa
 
         return {
             ...island,
-            nameEn: island.namePlain || nameEntry?.en || fallbackName,
-            nameZh: island.namePlain || nameEntry?.zh || `岛屿 ${island.areaIds[0] ?? island.id}`,
+            nameEn: `${island.namePlain || nameEntry?.en || fallbackName} (Island ${ordinal})`,
+            nameZh: `${island.namePlain || nameEntry?.zh || `岛屿 ${island.areaIds[0] ?? island.id}`}（岛${chineseOrdinal(ordinal)}）`,
             rootDemands: Array.from(demands.values()),
         };
     });
@@ -789,6 +819,7 @@ export function computeAnalysis(
             surplusCount,
             balancedCount,
             storageCapacity: island.storageCapacity ?? null,
+            ownerChangeTimeMs: island.ownerChangeTimeMs ?? null,
         };
     });
 

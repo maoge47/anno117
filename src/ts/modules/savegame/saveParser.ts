@@ -45,6 +45,8 @@ export interface IslandBuildings {
      * (trading post, warehouse, depot, ...). Null when no positive capacity was found.
      */
     storageCapacity: number | null;
+    /** Last owner-change time in game-relative milliseconds (null when the field is missing). */
+    ownerChangeTimeMs: number | null;
 }
 
 export interface ParsedSave {
@@ -482,6 +484,7 @@ export function parseSaveGame(bytes: Uint8Array): ParsedSave {
         player: boolean;
         namePlain: string | null;
         nameGuid: string | null;
+        ownerChangeTimeMs: number | null;
     }
 
     const populationByClass = new Map<string, { residences: number; population: number }>();
@@ -532,7 +535,7 @@ export function parseSaveGame(bytes: Uint8Array): ParsedSave {
                 const element = ((((areaId >> 6) - 129) % 128) + 128) % 128;
                 let group = groups.get(element);
                 if (!group) {
-                    group = { element, areaIds: new Set(), player: false, namePlain: null, nameGuid: null };
+                    group = { element, areaIds: new Set(), player: false, namePlain: null, nameGuid: null, ownerChangeTimeMs: null };
                     groups.set(element, group);
                 }
                 group.areaIds.add(areaId);
@@ -550,6 +553,10 @@ export function parseSaveGame(bytes: Uint8Array): ParsedSave {
                 const cityNameGuidAttr = db.attr(value, "CityNameGuid");
                 if (cityNameGuidAttr && !group.nameGuid) {
                     group.nameGuid = readI64String(cityNameGuidAttr);
+                }
+                const ownerChangeAttr = db.attr(value, "LastOwnerChangeTime");
+                if (ownerChangeAttr && ownerChangeAttr.length >= 8 && group.ownerChangeTimeMs === null) {
+                    group.ownerChangeTimeMs = readU64(ownerChangeAttr, 0);
                 }
             }
         }
@@ -665,6 +672,7 @@ export function parseSaveGame(bytes: Uint8Array): ParsedSave {
                 actualBuildings,
                 totalActualBuildings,
                 storageCapacity: storageCapacity > 0 ? storageCapacity : null,
+                ownerChangeTimeMs: group.ownerChangeTimeMs,
             });
         }
     }
