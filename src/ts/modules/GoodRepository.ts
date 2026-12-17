@@ -57,6 +57,7 @@ class GoodsRepository {
     private compatibilityByChain: Map<string, CompatibilityChain> = new Map();
     private itemProductivityByGuid: Map<string, number> = new Map();
     private itemTargetsByGuid: Map<string, Set<string>> = new Map();
+    private itemDetailsByGuid: Map<string, { productivity: number; targets: Set<string>; displayName: string }> = new Map();
 
     private constructor(goodsUrl = './assets/productions/list.json', productionBaseUrl = './assets/productions') {
         this.goodsUrl = goodsUrl;
@@ -146,6 +147,38 @@ class GoodsRepository {
 
     public getItemTargetGoodNames(guid: string): Set<string> {
         return this.itemTargetsByGuid.get(guid) ?? new Set();
+    }
+
+    public async loadItemDetails(guid: string): Promise<{ productivity: number; targets: Set<string>; displayName: string }> {
+        const cached = this.itemDetailsByGuid.get(guid);
+        if (cached) return cached;
+        try {
+            const response = await fetch(`./assets/data/items/${guid}.json`);
+            if (!response.ok) {
+                const empty = { productivity: 0, targets: new Set<string>(), displayName: "" };
+                this.itemDetailsByGuid.set(guid, empty);
+                this.itemProductivityByGuid.set(guid, 0);
+                this.itemTargetsByGuid.set(guid, empty.targets);
+                return empty;
+            }
+            const payload = (await response.json()) as ItemPayload & { displayName?: string };
+            const details = {
+                productivity: this.extractProductivity(payload),
+                targets: this.extractTargetGoodNames(payload),
+                displayName: typeof payload.displayName === "string" ? payload.displayName : "",
+            };
+            this.itemDetailsByGuid.set(guid, details);
+            this.itemProductivityByGuid.set(guid, details.productivity);
+            this.itemTargetsByGuid.set(guid, details.targets);
+            return details;
+        } catch (error) {
+            console.warn(`[GoodsRepository] Failed to load item details for ${guid}`, error);
+            const empty = { productivity: 0, targets: new Set<string>(), displayName: "" };
+            this.itemDetailsByGuid.set(guid, empty);
+            this.itemProductivityByGuid.set(guid, 0);
+            this.itemTargetsByGuid.set(guid, empty.targets);
+            return empty;
+        }
     }
 
     /**

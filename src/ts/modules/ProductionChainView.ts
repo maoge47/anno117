@@ -5,6 +5,7 @@ import { ModifierRegistry } from './ModifierRegistry';
 import { Item } from './modifier/Item';
 import { SettingsManager } from './SettingsManager';
 import { formatDuration } from './Utils';
+import { t, tName } from './i18n';
 
 interface GoodsListViewConfig {
     container: HTMLElement;
@@ -57,7 +58,7 @@ class GoodsListView {
 
     createHeading(): HTMLElement {
         const heading = document.createElement('h3');
-        heading.textContent = 'Select a Good';
+        heading.textContent = t('Select a Good');
         return heading;
     }
 
@@ -69,7 +70,7 @@ class GoodsListView {
 
         const searchContainer = document.createElement('div');
         searchContainer.className = 'search-container';
-        searchContainer.innerHTML = '<input type="text" placeholder="Search goods..." aria-label="Search goods" id="goods-search" />';
+        searchContainer.innerHTML = `<input type="text" placeholder="${t('Search goods...')}" aria-label="${t('Search goods')}" id="goods-search" />`;
         this.searchInput = searchContainer.querySelector('input') as HTMLInputElement;
 
         const gridContainer = document.createElement('div');
@@ -93,6 +94,7 @@ class GoodsListView {
             const term = target.value.toLowerCase();
             const filtered = this.goods.filter((good) => (
                 good.displayName?.toLowerCase().includes(term) ||
+                tName(good.displayName ?? '').toLowerCase().includes(term) ||
                 good.id?.toLowerCase().includes(term)
             ));
             this.renderCards(filtered);
@@ -110,10 +112,10 @@ class GoodsListView {
             card.dataset.goodId = good.id;
             card.innerHTML = `
                 <div class="goods-card-icon">
-                    <img src="./assets/icons/${good.icon}.png" alt="${good.displayName}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <img src="./assets/icons/${good.icon}.png" alt="${tName(good.displayName)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
                     <div class="icon-placeholder" style="display:none;">${good.icon.substring(0, 2).toUpperCase()}</div>
                 </div>
-                <div class="goods-card-name">${good.displayName}</div>
+                <div class="goods-card-name">${tName(good.displayName)}</div>
             `;
             card.addEventListener('click', () => {
                 this.highlight(good.id);
@@ -196,10 +198,10 @@ class ProductionChainView {
         this.container.innerHTML = `
             <div class="calculator-header">
                 <button type="button" class="back-button" data-action="back">&larr;</button>
-                <h3>Production Chain: ${good.displayName}</h3>
+                <h3>${t('Production Chain: {name}', { name: tName(good.displayName) })}</h3>
             </div>
             <div class="calculator-content">
-                <p>Loading production data for <strong>${good.displayName}</strong>...</p>
+                <p>${t('Loading production data for')} <strong>${tName(good.displayName)}</strong>...</p>
             </div>
         `;
         this.bindBackButton();
@@ -313,32 +315,32 @@ class ProductionChainView {
 
         return `
             <div class="calculator-header">
-                <button class="back-button" type="button" data-action="back" aria-label="Back to list">&larr;</button>
-                <h3>Production Chain: ${good.displayName}</h3>
+                <button class="back-button" type="button" data-action="back" aria-label="${t('Back to list')}">&larr;</button>
+                <h3>${t('Production Chain: {name}', { name: tName(good.displayName) })}</h3>
             </div>
             <div class="calculator-content two-column">
                 <div class="production-column">
                     <div class="production-command-deck">
                         <div class="production-rate-inline">
-                            <label for="target-rate">Output / min</label>
+                            <label for="target-rate">${t('Output / min')}</label>
                             <input id="target-rate" type="number" min="0" step="0.5" value="${this.currentRate ?? 1}" />
-                            <button id="recommend-ratio-btn" type="button" class="recommend-button">Auto Ratio</button>
+                            <button id="recommend-ratio-btn" type="button" class="recommend-button">${t('Auto Ratio')}</button>
                         </div>
                         ${modifierToolbar}
                     </div>
                 </div>
                 <div class="graph-column">
                     <div class="production-graph">
-                        <h4>Dependency Graph</h4>
+                        <h4>${t('Dependency Graph')}</h4>
                         <div class="graph-host" data-role="graph-host"></div>
                     </div>
                     <div class="cost-summary">
                         <div class="cost-item">
-                            <strong>Building Cost:</strong>
+                            <strong>${t('Building Cost:')}</strong>
                             <span id="total-building-cost">-</span>
                         </div>
                         <div class="cost-item">
-                            <strong>Maintenance:</strong>
+                            <strong>${t('Maintenance:')}</strong>
                             <span id="total-maintenance">-</span>
                         </div>
                     </div>
@@ -353,7 +355,7 @@ class ProductionChainView {
 
         baseInputs.forEach((input, id) => {
             const goodsListEntry = goodsList.find((g: RecipeListItem) => g.id === id);
-            const displayName = goodsListEntry?.displayName || input.name || id;
+            const displayName = tName(goodsListEntry?.displayName || input.name || id);
             const icon = goodsListEntry?.icon || input.id || id;
             const time = this.buildTimeBadge(input, id);
             cards.push(`
@@ -371,11 +373,11 @@ class ProductionChainView {
 
         const content = cards.length
             ? cards.join('')
-            : '<p class="production-empty-note">No direct base input required.</p>';
+            : `<p class="production-empty-note">${t('No direct base input required.')}</p>`;
 
         return `
             <div class="production-info production-info-compact">
-                <h4>Inputs</h4>
+                <h4>${t('Inputs')}</h4>
                 <div class="production-grid compact-grid">
                     ${content}
                 </div>
@@ -388,7 +390,7 @@ class ProductionChainView {
 
         const cards = fuelList.map((fuel) => {
             const goodsListEntry = goodsList.find((g: RecipeListItem) => g.id === fuel.id);
-            const displayName = goodsListEntry?.displayName || fuel.id;
+            const displayName = tName(goodsListEntry?.displayName || fuel.id);
             const icon = goodsListEntry?.icon || fuel.id;
             const burnLabel = fuel.burning_time ? `<div class="production-card-time">${formatDuration(fuel.burning_time)}</div>` : '';
             return `
@@ -406,11 +408,11 @@ class ProductionChainView {
 
         const content = cards.length
             ? cards.join('')
-            : '<p class="production-empty-note">No fuel dependency.</p>';
+            : `<p class="production-empty-note">${t('No fuel dependency.')}</p>`;
 
         return `
             <div class="production-info production-info-compact">
-                <h4>Fuel</h4>
+                <h4>${t('Fuel')}</h4>
                 <div class="production-grid compact-grid">
                     ${content}
                 </div>
@@ -428,9 +430,9 @@ class ProductionChainView {
         const boosted = Math.abs(adjusted - baseTime) > 0.01;
         const dataNode = nodeId ? ` data-time-node-id="${nodeId}"` : '';
         return `
-            <div class="production-card-time"${dataNode} title="${boosted ? `Base ${formatDuration(baseTime)}` : 'No active boost'}">
+            <div class="production-card-time"${dataNode} title="${boosted ? t('Base {time}', { time: formatDuration(baseTime) }) : t('No active boost')}">
                 ${formatDuration(adjusted)}
-                ${boosted ? '<div class="boosted-indicator">Boosted</div>' : ''}
+                ${boosted ? `<div class="boosted-indicator">${t('Boosted')}</div>` : ''}
             </div>
         `;
     }
@@ -454,11 +456,11 @@ class ProductionChainView {
                         class="${classes}"
                         data-setting-key="${toggle.key}"
                         data-setting-requires="${requiredKey}"
-                        aria-label="${toggle.label}"
+                        aria-label="${t(toggle.label)}"
                         aria-pressed="${active}"
-                        data-tooltip="${toggle.label}: ${toggle.description}">
+                        data-tooltip="${t(toggle.label)}: ${t(toggle.description)}">
                         <img src="./assets/icons/${toggle.icon}" alt="" aria-hidden="true" />
-                        <span>${toggle.label}</span>
+                        <span>${t(toggle.label)}</span>
                     </button>
                 `;
             }).join('');
@@ -472,9 +474,9 @@ class ProductionChainView {
                 const stepAttr = numInput.step !== undefined ? `step="${numInput.step}"` : '';
                 return `
                     <label class="modifier-num-input-label ${unlocked ? '' : 'locked'}"
-                           data-tooltip="${numInput.label}: ${numInput.description}">
+                           data-tooltip="${t(numInput.label)}: ${t(numInput.description)}">
                         <img src="./assets/icons/${numInput.icon}" alt="" aria-hidden="true" />
-                        <span>${numInput.label}</span>
+                        <span>${t(numInput.label)}</span>
                         <input type="number" class="modifier-num-input"
                                ${minAttr} ${maxAttr} ${stepAttr}
                                value="${currentVal}"
@@ -490,13 +492,13 @@ class ProductionChainView {
                 const unlocked = !requiredKey || this.settingsManager.getSetting(requiredKey);
                 const currentVal = this.settingsManager.getSettingRaw(select.key) ?? select.defaultValue ?? '';
                 const options = select.options.map((opt) =>
-                    `<option value="${opt.value}" ${currentVal === opt.value ? 'selected' : ''}>${opt.label}</option>`
+                    `<option value="${opt.value}" ${currentVal === opt.value ? 'selected' : ''}>${t(opt.label)}</option>`
                 ).join('');
                 return `
                     <label class="modifier-select-label ${unlocked ? '' : 'locked'}"
-                           data-tooltip="${select.label}: ${select.description}">
+                           data-tooltip="${t(select.label)}: ${t(select.description)}">
                         <img src="./assets/icons/${select.icon}" alt="" aria-hidden="true" />
-                        <span>${select.label}</span>
+                        <span>${t(select.label)}</span>
                         <select class="modifier-select"
                                 data-setting-select-key="${select.key}"
                                 data-setting-requires="${requiredKey}"
@@ -512,7 +514,7 @@ class ProductionChainView {
 
             cards.push(`
                 <div class="modifier-toolbar-group compact">
-                    <span class="modifier-toolbar-label">${modifier.label} Settings</span>
+                    <span class="modifier-toolbar-label">${t('{name} Settings', { name: t(modifier.label) })}</span>
                     <div class="modifier-toggle-row">
                         ${toggles}
                         ${numInputs}
@@ -525,10 +527,10 @@ class ProductionChainView {
         if (!cards.length) {
             return `
                 <section class="aqueduct-settings-panel">
-                    <h4>Modifier Settings</h4>
-                    <p>Apply productivity boosts to improve efficiency.</p>
+                    <h4>${t('Modifier Settings')}</h4>
+                    <p>${t('Apply productivity boosts to improve efficiency.')}</p>
                     <div class="modifier-toolbar-empty">
-                        No modifier settings registered.
+                        ${t('No modifier settings registered.')}
                     </div>
                 </section>
             `;
@@ -536,8 +538,8 @@ class ProductionChainView {
 
         return `
             <section class="aqueduct-settings-panel">
-                <h4>Modifier Settings</h4>
-                <p>Apply productivity boosts to improve efficiency.</p>
+                <h4>${t('Modifier Settings')}</h4>
+                <p>${t('Apply productivity boosts to improve efficiency.')}</p>
                 <div class="production-modifier-inline">
                     ${cards.join('')}
                 </div>
@@ -584,7 +586,7 @@ class ProductionChainView {
             : 0;
 
         if (charcoalFuelBuildings > 0) {
-            maintenanceElements.push(this.buildCostElement('charcoal', `${charcoalFuelBuildings.toFixed(2)}x`, 'Coal'));
+            maintenanceElements.push(this.buildCostElement('charcoal', `${charcoalFuelBuildings.toFixed(2)}x`, t('Coal')));
         }
 
         this.maintenanceElement.replaceChildren(...maintenanceElements);
@@ -646,10 +648,10 @@ class ProductionChainView {
             const adjusted = this.calculator.getAdjustedTime(node);
             const boosted = Math.abs(adjusted - baseTime) > 0.01;
 
-            badge.title = boosted ? `Base ${formatDuration(baseTime)}` : 'No active boost';
+            badge.title = boosted ? t('Base {time}', { time: formatDuration(baseTime) }) : t('No active boost');
             badge.innerHTML = `
                 ${formatDuration(adjusted)}
-                ${boosted ? '<div class="boosted-indicator">Boosted</div>' : ''}
+                ${boosted ? `<div class="boosted-indicator">${t('Boosted')}</div>` : ''}
             `;
         });
     }
@@ -659,11 +661,11 @@ class ProductionChainView {
         if (!entries.length) {
             const none = document.createElement('span');
             none.className = 'cost-none';
-            none.textContent = 'None';
+            none.textContent = t('None');
             return [none];
         }
         return entries.map(([resource, amount]) => {
-            const label = resource.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+            const label = t(resource.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()));
             return this.buildCostElement(resource, String(amount), label);
         });
     }
@@ -697,15 +699,15 @@ class ProductionChainView {
         this.container.classList.remove('hidden');
         this.container.innerHTML = `
             <div class="calculator-header">
-                <button class="back-button" type="button" data-action="back" aria-label="Back to list">&larr;</button>
-                <h3>${good.displayName}</h3>
+                <button class="back-button" type="button" data-action="back" aria-label="${t('Back to list')}">&larr;</button>
+                <h3>${tName(good.displayName)}</h3>
             </div>
             <div class="calculator-content">
                 <div class="production-info">
-                    <p><strong>ID:</strong> ${good.id}</p>
-                    <p><strong>Icon:</strong> ${good.icon}</p>
+                    <p><strong>${t('ID:')}</strong> ${good.id}</p>
+                    <p><strong>${t('Icon:')}</strong> ${good.icon}</p>
                 </div>
-                <p class="info-note">No detailed production data available for this good.</p>
+                <p class="info-note">${t('No detailed production data available for this good.')}</p>
             </div>
         `;
         this.bindBackButton();

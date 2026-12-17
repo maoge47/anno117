@@ -1,4 +1,4 @@
-#!/usr/bin/env bun
+#!/usr/bin/env node
 
 /**
  * Generate list.json with all goods from Anno 117 production chains
@@ -7,6 +7,11 @@
 
 import { readdir, readFile, writeFile } from "fs/promises";
 import { join, resolve } from "path";
+
+function color(hex: string): string {
+  const n = parseInt(hex.slice(1), 16);
+  return `\x1b[38;2;${(n >> 16) & 255};${(n >> 8) & 255};${n & 255}m`;
+}
 
 interface Good {
   displayName: string;
@@ -79,8 +84,8 @@ function processFile(node: ProductionNode, filename: string, goodsMap: Map<strin
 }
 
 function formatConsoleLog(text: string, error = false): void {
-  console.log((error ? Bun.color("#dc7979", "ansi-16m") + "[Production List / ERROR] " : Bun.color("#fee5ca", "ansi-16m") + "[Production List] ") + Bun.color("#c7ad90", "ansi") + text);
-};
+  console.log((error ? color("#dc7979") + "[Production List / ERROR] " : color("#fee5ca") + "[Production List] ") + color("#c7ad90") + text);
+}
 
 
 /**
@@ -88,7 +93,7 @@ function formatConsoleLog(text: string, error = false): void {
  */
 export default async function generateGoodsList({showList = true, devmode = true}) {
   try {
-    const productionsDir = resolve(__dirname, "../src/assets/productions");
+    const productionsDir = resolve(import.meta.dirname, "../src/assets/productions");
     const outputPath = join(productionsDir, "list.json");
 
     formatConsoleLog(`Scanning directory: ${productionsDir}`);

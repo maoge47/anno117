@@ -1,0 +1,1891 @@
+{
+  "source": "Extracted from Anno 117 config.rda: assets.xml (ResidenceBuilding / Need) and the game text files.",
+  "residences": {
+    "3087": {
+      "region": "Roman",
+      "nameEn": "Libertus",
+      "nameZh": "自由民",
+      "residenceNameEn": "Libertus Residence",
+      "residenceNameZh": "自由民住所",
+      "needs": [
+        {
+          "needGuid": "2665",
+          "productGuid": "2088",
+          "nameEn": "Sardines",
+          "nameZh": "沙丁鱼",
+          "rate": 0.01785,
+          "goodId": "sardines"
+        },
+        {
+          "needGuid": "2668",
+          "productGuid": "2136",
+          "nameEn": "Porridge",
+          "nameZh": "粥",
+          "rate": 0.01388,
+          "goodId": "porridge"
+        },
+        {
+          "needGuid": "2689",
+          "productGuid": "2137",
+          "nameEn": "Bread",
+          "nameZh": "面包",
+          "rate": 0.016185,
+          "goodId": "bread"
+        },
+        {
+          "needGuid": "2768",
+          "productGuid": "2141",
+          "nameEn": "Tunics",
+          "nameZh": "丘尼卡",
+          "rate": 0.01785,
+          "goodId": "tunics"
+        },
+        {
+          "needGuid": "2769",
+          "productGuid": "2142",
+          "nameEn": "Pileus",
+          "nameZh": "自由帽",
+          "rate": 0.01666,
+          "goodId": "pileus"
+        },
+        {
+          "needGuid": "71188",
+          "productGuid": "2154",
+          "nameEn": "Beer",
+          "nameZh": "啤酒",
+          "rate": 0.01428,
+          "goodId": "beer"
+        }
+      ]
+    },
+    "3141": {
+      "region": "Roman",
+      "nameEn": "Plebeian",
+      "nameZh": "平民",
+      "residenceNameEn": "Plebeian Residence",
+      "residenceNameZh": "平民住所",
+      "needs": [
+        {
+          "needGuid": "2665",
+          "productGuid": "2088",
+          "nameEn": "Sardines",
+          "nameZh": "沙丁鱼",
+          "rate": 0.01376,
+          "goodId": "sardines"
+        },
+        {
+          "needGuid": "2668",
+          "productGuid": "2136",
+          "nameEn": "Porridge",
+          "nameZh": "粥",
+          "rate": 0.01136,
+          "goodId": "porridge"
+        },
+        {
+          "needGuid": "2768",
+          "productGuid": "2141",
+          "nameEn": "Tunics",
+          "nameZh": "丘尼卡",
+          "rate": 0.01376,
+          "goodId": "tunics"
+        },
+        {
+          "needGuid": "2769",
+          "productGuid": "2142",
+          "nameEn": "Pileus",
+          "nameZh": "自由帽",
+          "rate": 0.01303,
+          "goodId": "pileus"
+        },
+        {
+          "needGuid": "71188",
+          "productGuid": "2154",
+          "nameEn": "Beer",
+          "nameZh": "啤酒",
+          "rate": 0.01154,
+          "goodId": "beer"
+        },
+        {
+          "needGuid": "2689",
+          "productGuid": "2137",
+          "nameEn": "Bread",
+          "nameZh": "面包",
+          "rate": 0.016185,
+          "goodId": "bread"
+        },
+        {
+          "needGuid": "2746",
+          "productGuid": "2139",
+          "nameEn": "Garum",
+          "nameZh": "鱼酱",
+          "rate": 0.0087,
+          "goodId": "garum"
+        },
+        {
+          "needGuid": "2690",
+          "productGuid": "2138",
+          "nameEn": "Wine",
+          "nameZh": "葡萄酒",
+          "rate": 0.015385,
+          "goodId": "wine"
+        },
+        {
+          "needGuid": "2771",
+          "productGuid": "2144",
+          "nameEn": "Sandals",
+          "nameZh": "凉鞋",
+          "rate": 0.006504,
+          "goodId": "sandals"
+        },
+        {
+          "needGuid": "2770",
+          "productGuid": "2143",
+          "nameEn": "Soap",
+          "nameZh": "肥皂",
+          "rate": 0.01425,
+          "goodId": "soap"
+        },
+        {
+          "needGuid": "2777",
+          "productGuid": "31700",
+          "nameEn": "Amphorae",
+          "nameZh": "双耳瓶",
+          "rate": 0.012,
+          "goodId": "amphorae"
+        },
+        {
+          "needGuid": "2778",
+          "productGuid": "2149",
+          "nameEn": "Olive Oil",
+          "nameZh": "橄榄油",
+          "rate": 0.007353,
+          "goodId": "olive_oil"
+        },
+        {
+          "needGuid": "173173",
+          "productGuid": "145220",
+          "nameEn": "Statuettes",
+          "nameZh": "小雕像",
+          "rate": 0.004285,
+          "goodId": null
+        }
+      ]
+    },
+    "3142": {
+      "region": "Roman",
+      "nameEn": "Eques",
+      "nameZh": "骑士",
+      "residenceNameEn": "Eques Residence",
+      "residenceNameZh": "骑士住所",
+      "needs": [
+        {
+          "needGuid": "2665",
+          "productGuid": "2088",
+          "nameEn": "Sardines",
+          "nameZh": "沙丁鱼",
+          "rate": 0.0112,
+          "goodId": "sardines"
+        },
+        {
+          "needGuid": "2668",
+          "productGuid": "2136",
+          "nameEn": "Porridge",
+          "nameZh": "粥",
+          "rate": 0.00962,
+          "goodId": "porridge"
+        },
+        {
+          "needGuid": "2768",
+          "productGuid": "2141",
+          "nameEn": "Tunics",
+          "nameZh": "丘尼卡",
+          "rate": 0.01119,
+          "goodId": "tunics"
+        },
+        {
+          "needGuid": "2769",
+          "productGuid": "2142",
+          "nameEn": "Pileus",
+          "nameZh": "自由帽",
+          "rate": 0.01072,
+          "goodId": "pileus"
+        },
+        {
+          "needGuid": "71188",
+          "productGuid": "2154",
+          "nameEn": "Beer",
+          "nameZh": "啤酒",
+          "rate": 0.00968,
+          "goodId": "beer"
+        },
+        {
+          "needGuid": "2689",
+          "productGuid": "2137",
+          "nameEn": "Bread",
+          "nameZh": "面包",
+          "rate": 0.013725,
+          "goodId": "bread"
+        },
+        {
+          "needGuid": "2746",
+          "productGuid": "2139",
+          "nameEn": "Garum",
+          "nameZh": "鱼酱",
+          "rate": 0.00714,
+          "goodId": "garum"
+        },
+        {
+          "needGuid": "2771",
+          "productGuid": "2144",
+          "nameEn": "Sandals",
+          "nameZh": "凉鞋",
+          "rate": 0.005343,
+          "goodId": "sandals"
+        },
+        {
+          "needGuid": "2770",
+          "productGuid": "2143",
+          "nameEn": "Soap",
+          "nameZh": "肥皂",
+          "rate": 0.01151,
+          "goodId": "soap"
+        },
+        {
+          "needGuid": "2777",
+          "productGuid": "31700",
+          "nameEn": "Amphorae",
+          "nameZh": "双耳瓶",
+          "rate": 0.00994,
+          "goodId": "amphorae"
+        },
+        {
+          "needGuid": "2778",
+          "productGuid": "2149",
+          "nameEn": "Olive Oil",
+          "nameZh": "橄榄油",
+          "rate": 0.006215,
+          "goodId": "olive_oil"
+        },
+        {
+          "needGuid": "2690",
+          "productGuid": "2138",
+          "nameEn": "Wine",
+          "nameZh": "葡萄酒",
+          "rate": 0.012902,
+          "goodId": "wine"
+        },
+        {
+          "needGuid": "2747",
+          "productGuid": "2153",
+          "nameEn": "Cheese",
+          "nameZh": "奶酪",
+          "rate": 0.005725,
+          "goodId": "cheese"
+        },
+        {
+          "needGuid": "157040",
+          "productGuid": "151680",
+          "nameEn": "Dates",
+          "nameZh": "椰枣",
+          "rate": 0.0112,
+          "goodId": null
+        },
+        {
+          "needGuid": "173172",
+          "productGuid": "31768",
+          "nameEn": "Roast Beef",
+          "nameZh": "烤牛肉",
+          "rate": 0.00519,
+          "goodId": "roast_beef"
+        },
+        {
+          "needGuid": "2772",
+          "productGuid": "2145",
+          "nameEn": "Togas",
+          "nameZh": "托加",
+          "rate": 0.01,
+          "goodId": "togas"
+        },
+        {
+          "needGuid": "2773",
+          "productGuid": "2156",
+          "nameEn": "Brooches",
+          "nameZh": "胸针",
+          "rate": 0.005669,
+          "goodId": "brooches"
+        },
+        {
+          "needGuid": "157041",
+          "productGuid": "151694",
+          "nameEn": "Kollurion",
+          "nameZh": "眼影墨",
+          "rate": 0.0061,
+          "goodId": null
+        },
+        {
+          "needGuid": "2779",
+          "productGuid": "2150",
+          "nameEn": "Writing Tablets",
+          "nameZh": "写字板",
+          "rate": 0.005001,
+          "goodId": "writing_tablets"
+        },
+        {
+          "needGuid": "2780",
+          "productGuid": "2151",
+          "nameEn": "Fine Glass",
+          "nameZh": "精致玻璃",
+          "rate": 0.004922,
+          "goodId": "fine_glass"
+        },
+        {
+          "needGuid": "174983",
+          "productGuid": "2075",
+          "nameEn": "Horses",
+          "nameZh": "马",
+          "rate": 0.00515,
+          "goodId": "horses"
+        },
+        {
+          "needGuid": "145223",
+          "productGuid": "145220",
+          "nameEn": "Statuettes",
+          "nameZh": "小雕像",
+          "rate": 0.003529,
+          "goodId": null
+        },
+        {
+          "needGuid": "157042",
+          "productGuid": "151702",
+          "nameEn": "Scribing Sets",
+          "nameZh": "抄写用具",
+          "rate": 0.004023,
+          "goodId": null
+        }
+      ]
+    },
+    "3145": {
+      "region": "Roman",
+      "nameEn": "Patrician",
+      "nameZh": "贵族",
+      "residenceNameEn": "Patrician Residence",
+      "residenceNameZh": "贵族住所",
+      "needs": [
+        {
+          "needGuid": "2665",
+          "productGuid": "2088",
+          "nameEn": "Sardines",
+          "nameZh": "沙丁鱼",
+          "rate": 0.00943,
+          "goodId": "sardines"
+        },
+        {
+          "needGuid": "2668",
+          "productGuid": "2136",
+          "nameEn": "Porridge",
+          "nameZh": "粥",
+          "rate": 0.00833,
+          "goodId": "porridge"
+        },
+        {
+          "needGuid": "2768",
+          "productGuid": "2141",
+          "nameEn": "Tunics",
+          "nameZh": "丘尼卡",
+          "rate": 0.009433,
+          "goodId": "tunics"
+        },
+        {
+          "needGuid": "2769",
+          "productGuid": "2142",
+          "nameEn": "Pileus",
+          "nameZh": "自由帽",
+          "rate": 0.00909,
+          "goodId": "pileus"
+        },
+        {
+          "needGuid": "71188",
+          "productGuid": "2154",
+          "nameEn": "Beer",
+          "nameZh": "啤酒",
+          "rate": 0.00833,
+          "goodId": "beer"
+        },
+        {
+          "needGuid": "2689",
+          "productGuid": "2137",
+          "nameEn": "Bread",
+          "nameZh": "面包",
+          "rate": 0.011907,
+          "goodId": "bread"
+        },
+        {
+          "needGuid": "2746",
+          "productGuid": "2139",
+          "nameEn": "Garum",
+          "nameZh": "鱼酱",
+          "rate": 0.00606,
+          "goodId": "garum"
+        },
+        {
+          "needGuid": "2771",
+          "productGuid": "2144",
+          "nameEn": "Sandals",
+          "nameZh": "凉鞋",
+          "rate": 0.004535,
+          "goodId": "sandals"
+        },
+        {
+          "needGuid": "2770",
+          "productGuid": "2143",
+          "nameEn": "Soap",
+          "nameZh": "肥皂",
+          "rate": 0.00966,
+          "goodId": "soap"
+        },
+        {
+          "needGuid": "2777",
+          "productGuid": "31700",
+          "nameEn": "Amphorae",
+          "nameZh": "双耳瓶",
+          "rate": 0.00848,
+          "goodId": "amphorae"
+        },
+        {
+          "needGuid": "2778",
+          "productGuid": "2149",
+          "nameEn": "Olive Oil",
+          "nameZh": "橄榄油",
+          "rate": 0.005375,
+          "goodId": "olive_oil"
+        },
+        {
+          "needGuid": "2690",
+          "productGuid": "2138",
+          "nameEn": "Wine",
+          "nameZh": "葡萄酒",
+          "rate": 0.01111,
+          "goodId": "wine"
+        },
+        {
+          "needGuid": "2747",
+          "productGuid": "2153",
+          "nameEn": "Cheese",
+          "nameZh": "奶酪",
+          "rate": 0.004808,
+          "goodId": "cheese"
+        },
+        {
+          "needGuid": "157040",
+          "productGuid": "151680",
+          "nameEn": "Dates",
+          "nameZh": "椰枣",
+          "rate": 0.00944,
+          "goodId": null
+        },
+        {
+          "needGuid": "173172",
+          "productGuid": "31768",
+          "nameEn": "Roast Beef",
+          "nameZh": "烤牛肉",
+          "rate": 0.004425,
+          "goodId": "roast_beef"
+        },
+        {
+          "needGuid": "2772",
+          "productGuid": "2145",
+          "nameEn": "Togas",
+          "nameZh": "托加",
+          "rate": 0.0085,
+          "goodId": "togas"
+        },
+        {
+          "needGuid": "2773",
+          "productGuid": "2156",
+          "nameEn": "Brooches",
+          "nameZh": "胸针",
+          "rate": 0.004768,
+          "goodId": "brooches"
+        },
+        {
+          "needGuid": "157041",
+          "productGuid": "151694",
+          "nameEn": "Kollurion",
+          "nameZh": "眼影墨",
+          "rate": 0.00529,
+          "goodId": null
+        },
+        {
+          "needGuid": "2779",
+          "productGuid": "2150",
+          "nameEn": "Writing Tablets",
+          "nameZh": "写字板",
+          "rate": 0.004288,
+          "goodId": "writing_tablets"
+        },
+        {
+          "needGuid": "2780",
+          "productGuid": "2151",
+          "nameEn": "Fine Glass",
+          "nameZh": "精致玻璃",
+          "rate": 0.004228,
+          "goodId": "fine_glass"
+        },
+        {
+          "needGuid": "174983",
+          "productGuid": "2075",
+          "nameEn": "Horses",
+          "nameZh": "马",
+          "rate": 0.004395,
+          "goodId": "horses"
+        },
+        {
+          "needGuid": "145223",
+          "productGuid": "145220",
+          "nameEn": "Statuettes",
+          "nameZh": "小雕像",
+          "rate": 0.003,
+          "goodId": null
+        },
+        {
+          "needGuid": "157042",
+          "productGuid": "151702",
+          "nameEn": "Scribing Sets",
+          "nameZh": "抄写用具",
+          "rate": 0.003545,
+          "goodId": null
+        },
+        {
+          "needGuid": "2748",
+          "productGuid": "2140",
+          "nameEn": "Oysters with Caviar",
+          "nameZh": "牡蛎鱼子酱",
+          "rate": 0.007528,
+          "goodId": "oysters_with_caviar"
+        },
+        {
+          "needGuid": "2749",
+          "productGuid": "2155",
+          "nameEn": "Bird Tongues in Aspic",
+          "nameZh": "鸟舌肉冻",
+          "rate": 0.006012,
+          "goodId": "bird_tongues_in_aspic"
+        },
+        {
+          "needGuid": "157043",
+          "productGuid": "151691",
+          "nameEn": "Kayk",
+          "nameZh": "糕点",
+          "rate": 0.005594,
+          "goodId": null
+        },
+        {
+          "needGuid": "2774",
+          "productGuid": "2146",
+          "nameEn": "Necklaces",
+          "nameZh": "项链",
+          "rate": 0.0054645,
+          "goodId": "necklaces"
+        },
+        {
+          "needGuid": "2775",
+          "productGuid": "2161",
+          "nameEn": "Cloaks",
+          "nameZh": "斗篷",
+          "rate": 0.008658,
+          "goodId": "cloaks"
+        },
+        {
+          "needGuid": "157044",
+          "productGuid": "151698",
+          "nameEn": "Milk of Poppea",
+          "nameZh": "波佩娅牛奶",
+          "rate": 0.004162,
+          "goodId": null
+        },
+        {
+          "needGuid": "173169",
+          "productGuid": "31708",
+          "nameEn": "Wigs",
+          "nameZh": "假发",
+          "rate": 0.005495,
+          "goodId": "wigs"
+        },
+        {
+          "needGuid": "2776",
+          "productGuid": "2147",
+          "nameEn": "Loungers",
+          "nameZh": "躺椅",
+          "rate": 0.0043745,
+          "goodId": "loungers"
+        },
+        {
+          "needGuid": "2784",
+          "productGuid": "2162",
+          "nameEn": "Handmirrors",
+          "nameZh": "手镜",
+          "rate": 0.004474,
+          "goodId": "handmirrors"
+        },
+        {
+          "needGuid": "157045",
+          "productGuid": "151703",
+          "nameEn": "Ivory Caskets",
+          "nameZh": "象牙匣",
+          "rate": 0.005102,
+          "goodId": null
+        },
+        {
+          "needGuid": "2785",
+          "productGuid": "2166",
+          "nameEn": "Standing Lyres",
+          "nameZh": "立式里拉琴",
+          "rate": 0.006814,
+          "goodId": "standing_lyres"
+        },
+        {
+          "needGuid": "2781",
+          "productGuid": "2163",
+          "nameEn": "Chariots",
+          "nameZh": "战车",
+          "rate": 0.004596,
+          "goodId": "chariots"
+        },
+        {
+          "needGuid": "145225",
+          "productGuid": "145221",
+          "nameEn": "Latrunculi Sets",
+          "nameZh": "强盗棋棋具",
+          "rate": 0.005333,
+          "goodId": null
+        },
+        {
+          "needGuid": "157046",
+          "productGuid": "151701",
+          "nameEn": "Sistrums",
+          "nameZh": "叉铃",
+          "rate": 0.00373,
+          "goodId": null
+        }
+      ]
+    },
+    "6475": {
+      "region": "Celtic",
+      "nameEn": "Mercator",
+      "nameZh": "商人",
+      "residenceNameEn": "Mercator Residence",
+      "residenceNameZh": "商人住所",
+      "needs": [
+        {
+          "needGuid": "6429",
+          "productGuid": "2097",
+          "nameEn": "Cockles",
+          "nameZh": "鸟蛤",
+          "rate": 0.0158,
+          "goodId": "cockles"
+        },
+        {
+          "needGuid": "6424",
+          "productGuid": "2108",
+          "nameEn": "Eels",
+          "nameZh": "鳗鱼",
+          "rate": 0.013756,
+          "goodId": "eels"
+        },
+        {
+          "needGuid": "6437",
+          "productGuid": "2159",
+          "nameEn": "Reed Shoes",
+          "nameZh": "芦苇鞋",
+          "rate": 0.006601,
+          "goodId": "reed_shoes"
+        },
+        {
+          "needGuid": "6438",
+          "productGuid": "2141",
+          "nameEn": "Tunics",
+          "nameZh": "丘尼卡",
+          "rate": 0.01376,
+          "goodId": "tunics"
+        },
+        {
+          "needGuid": "71187",
+          "productGuid": "2139",
+          "nameEn": "Garum",
+          "nameZh": "鱼酱",
+          "rate": 0.0087,
+          "goodId": "garum"
+        },
+        {
+          "needGuid": "6434",
+          "productGuid": "2137",
+          "nameEn": "Bread",
+          "nameZh": "面包",
+          "rate": 0.016185,
+          "goodId": "bread"
+        },
+        {
+          "needGuid": "6435",
+          "productGuid": "8405",
+          "nameEn": "Sausages",
+          "nameZh": "香肠",
+          "rate": 0.0105,
+          "goodId": "sausages"
+        },
+        {
+          "needGuid": "6443",
+          "productGuid": "2156",
+          "nameEn": "Brooches",
+          "nameZh": "胸针",
+          "rate": 0.006543,
+          "goodId": "brooches"
+        },
+        {
+          "needGuid": "6444",
+          "productGuid": "2143",
+          "nameEn": "Soap",
+          "nameZh": "肥皂",
+          "rate": 0.01425,
+          "goodId": "soap"
+        },
+        {
+          "needGuid": "55960",
+          "productGuid": "31700",
+          "nameEn": "Amphorae",
+          "nameZh": "双耳瓶",
+          "rate": 0.012,
+          "goodId": "amphorae"
+        },
+        {
+          "needGuid": "55961",
+          "productGuid": "2149",
+          "nameEn": "Olive Oil",
+          "nameZh": "橄榄油",
+          "rate": 0.00893,
+          "goodId": "olive_oil"
+        },
+        {
+          "needGuid": "145224",
+          "productGuid": "145220",
+          "nameEn": "Statuettes",
+          "nameZh": "小雕像",
+          "rate": 0.003529,
+          "goodId": null
+        },
+        {
+          "needGuid": "157050",
+          "productGuid": "151702",
+          "nameEn": "Scribing Sets",
+          "nameZh": "抄写用具",
+          "rate": 0.004641,
+          "goodId": null
+        }
+      ]
+    },
+    "6514": {
+      "region": "Celtic",
+      "nameEn": "Noble",
+      "nameZh": "领主",
+      "residenceNameEn": "Noble Residence",
+      "residenceNameZh": "领主住所",
+      "needs": [
+        {
+          "needGuid": "6429",
+          "productGuid": "2097",
+          "nameEn": "Cockles",
+          "nameZh": "鸟蛤",
+          "rate": 0.0132,
+          "goodId": "cockles"
+        },
+        {
+          "needGuid": "6424",
+          "productGuid": "2108",
+          "nameEn": "Eels",
+          "nameZh": "鳗鱼",
+          "rate": 0.0112,
+          "goodId": "eels"
+        },
+        {
+          "needGuid": "6437",
+          "productGuid": "2159",
+          "nameEn": "Reed Shoes",
+          "nameZh": "芦苇鞋",
+          "rate": 0.00542,
+          "goodId": "reed_shoes"
+        },
+        {
+          "needGuid": "6438",
+          "productGuid": "2141",
+          "nameEn": "Tunics",
+          "nameZh": "丘尼卡",
+          "rate": 0.01119,
+          "goodId": "tunics"
+        },
+        {
+          "needGuid": "71187",
+          "productGuid": "2139",
+          "nameEn": "Garum",
+          "nameZh": "鱼酱",
+          "rate": 0.00606,
+          "goodId": "garum"
+        },
+        {
+          "needGuid": "6434",
+          "productGuid": "2137",
+          "nameEn": "Bread",
+          "nameZh": "面包",
+          "rate": 0.013725,
+          "goodId": "bread"
+        },
+        {
+          "needGuid": "6435",
+          "productGuid": "8405",
+          "nameEn": "Sausages",
+          "nameZh": "香肠",
+          "rate": 0.0089,
+          "goodId": "sausages"
+        },
+        {
+          "needGuid": "6443",
+          "productGuid": "2156",
+          "nameEn": "Brooches",
+          "nameZh": "胸针",
+          "rate": 0.00537,
+          "goodId": "brooches"
+        },
+        {
+          "needGuid": "6444",
+          "productGuid": "2143",
+          "nameEn": "Soap",
+          "nameZh": "肥皂",
+          "rate": 0.01151,
+          "goodId": "soap"
+        },
+        {
+          "needGuid": "55960",
+          "productGuid": "31700",
+          "nameEn": "Amphorae",
+          "nameZh": "双耳瓶",
+          "rate": 0.00994,
+          "goodId": "amphorae"
+        },
+        {
+          "needGuid": "55961",
+          "productGuid": "2149",
+          "nameEn": "Olive Oil",
+          "nameZh": "橄榄油",
+          "rate": 0.0073,
+          "goodId": "olive_oil"
+        },
+        {
+          "needGuid": "145224",
+          "productGuid": "145220",
+          "nameEn": "Statuettes",
+          "nameZh": "小雕像",
+          "rate": 0.003,
+          "goodId": null
+        },
+        {
+          "needGuid": "157050",
+          "productGuid": "151702",
+          "nameEn": "Scribing Sets",
+          "nameZh": "抄写用具",
+          "rate": 0.004022,
+          "goodId": null
+        },
+        {
+          "needGuid": "6436",
+          "productGuid": "2155",
+          "nameEn": "Bird Tongues in Aspic",
+          "nameZh": "鸟舌肉冻",
+          "rate": 0.00669,
+          "goodId": "bird_tongues_in_aspic"
+        },
+        {
+          "needGuid": "8423",
+          "productGuid": "2138",
+          "nameEn": "Wine",
+          "nameZh": "葡萄酒",
+          "rate": 0.012902,
+          "goodId": "wine"
+        },
+        {
+          "needGuid": "157053",
+          "productGuid": "151692",
+          "nameEn": "Rare Meat Platters",
+          "nameZh": "珍稀肉碟",
+          "rate": 0.005083,
+          "goodId": null
+        },
+        {
+          "needGuid": "6449",
+          "productGuid": "31708",
+          "nameEn": "Wigs",
+          "nameZh": "假发",
+          "rate": 0.00637,
+          "goodId": "wigs"
+        },
+        {
+          "needGuid": "6446",
+          "productGuid": "2145",
+          "nameEn": "Togas",
+          "nameZh": "托加",
+          "rate": 0.01,
+          "goodId": "togas"
+        },
+        {
+          "needGuid": "157052",
+          "productGuid": "151697",
+          "nameEn": "Perfumed Oils",
+          "nameZh": "芬芳精油",
+          "rate": 0.00643,
+          "goodId": null
+        },
+        {
+          "needGuid": "6445",
+          "productGuid": "2162",
+          "nameEn": "Handmirrors",
+          "nameZh": "手镜",
+          "rate": 0.00468,
+          "goodId": "handmirrors"
+        },
+        {
+          "needGuid": "6452",
+          "productGuid": "2151",
+          "nameEn": "Fine Glass",
+          "nameZh": "精致玻璃",
+          "rate": 0.005303,
+          "goodId": "fine_glass"
+        },
+        {
+          "needGuid": "173168",
+          "productGuid": "2147",
+          "nameEn": "Loungers",
+          "nameZh": "躺椅",
+          "rate": 0.0043745,
+          "goodId": "loungers"
+        }
+      ]
+    },
+    "6414": {
+      "region": "Celtic",
+      "nameEn": "Wader",
+      "nameZh": "沼人",
+      "residenceNameEn": "Wader Residence",
+      "residenceNameZh": "沼人住所",
+      "needs": [
+        {
+          "needGuid": "6429",
+          "productGuid": "2097",
+          "nameEn": "Cockles",
+          "nameZh": "鸟蛤",
+          "rate": 0.02,
+          "goodId": "cockles"
+        },
+        {
+          "needGuid": "6424",
+          "productGuid": "2108",
+          "nameEn": "Eels",
+          "nameZh": "鳗鱼",
+          "rate": 0.01785,
+          "goodId": "eels"
+        },
+        {
+          "needGuid": "6437",
+          "productGuid": "2159",
+          "nameEn": "Reed Shoes",
+          "nameZh": "芦苇鞋",
+          "rate": 0.00847,
+          "goodId": "reed_shoes"
+        },
+        {
+          "needGuid": "6438",
+          "productGuid": "2141",
+          "nameEn": "Tunics",
+          "nameZh": "丘尼卡",
+          "rate": 0.01785,
+          "goodId": "tunics"
+        },
+        {
+          "needGuid": "71187",
+          "productGuid": "2139",
+          "nameEn": "Garum",
+          "nameZh": "鱼酱",
+          "rate": 0.01111,
+          "goodId": "garum"
+        }
+      ]
+    },
+    "6471": {
+      "region": "Celtic",
+      "nameEn": "Smith",
+      "nameZh": "铁匠",
+      "residenceNameEn": "Smith Residence",
+      "residenceNameZh": "铁匠住所",
+      "needs": [
+        {
+          "needGuid": "6429",
+          "productGuid": "2097",
+          "nameEn": "Cockles",
+          "nameZh": "鸟蛤",
+          "rate": 0.0158,
+          "goodId": "cockles"
+        },
+        {
+          "needGuid": "6424",
+          "productGuid": "2108",
+          "nameEn": "Eels",
+          "nameZh": "鳗鱼",
+          "rate": 0.013756,
+          "goodId": "eels"
+        },
+        {
+          "needGuid": "6437",
+          "productGuid": "2159",
+          "nameEn": "Reed Shoes",
+          "nameZh": "芦苇鞋",
+          "rate": 0.006601,
+          "goodId": "reed_shoes"
+        },
+        {
+          "needGuid": "6438",
+          "productGuid": "2141",
+          "nameEn": "Tunics",
+          "nameZh": "丘尼卡",
+          "rate": 0.01376,
+          "goodId": "tunics"
+        },
+        {
+          "needGuid": "71187",
+          "productGuid": "2139",
+          "nameEn": "Garum",
+          "nameZh": "鱼酱",
+          "rate": 0.0087,
+          "goodId": "garum"
+        },
+        {
+          "needGuid": "6430",
+          "productGuid": "2153",
+          "nameEn": "Cheese",
+          "nameZh": "奶酪",
+          "rate": 0.00635,
+          "goodId": "cheese"
+        },
+        {
+          "needGuid": "6431",
+          "productGuid": "2154",
+          "nameEn": "Beer",
+          "nameZh": "啤酒",
+          "rate": 0.01153,
+          "goodId": "beer"
+        },
+        {
+          "needGuid": "6439",
+          "productGuid": "2158",
+          "nameEn": "Trousers",
+          "nameZh": "裤子",
+          "rate": 0.00905,
+          "goodId": "trousers"
+        },
+        {
+          "needGuid": "6442",
+          "productGuid": "2157",
+          "nameEn": "Torcs",
+          "nameZh": "颈环",
+          "rate": 0.00909,
+          "goodId": "torcs"
+        },
+        {
+          "needGuid": "157047",
+          "productGuid": "151694",
+          "nameEn": "Kollurion",
+          "nameZh": "眼影墨",
+          "rate": 0.00719,
+          "goodId": null
+        },
+        {
+          "needGuid": "55946",
+          "productGuid": "55954",
+          "nameEn": "Drinking Horns",
+          "nameZh": "角杯",
+          "rate": 0.006,
+          "goodId": "drinking_horns"
+        },
+        {
+          "needGuid": "6453",
+          "productGuid": "31706",
+          "nameEn": "Clan Shields",
+          "nameZh": "家族盾牌",
+          "rate": 0.00695,
+          "goodId": "clan_shields"
+        },
+        {
+          "needGuid": "157048",
+          "productGuid": "151699",
+          "nameEn": "Apotropaic Talismans",
+          "nameZh": "辟邪护符",
+          "rate": 0.00615,
+          "goodId": null
+        }
+      ]
+    },
+    "6472": {
+      "region": "Celtic",
+      "nameEn": "Alderman",
+      "nameZh": "长老",
+      "residenceNameEn": "Alderman Residence",
+      "residenceNameZh": "长老住所",
+      "needs": [
+        {
+          "needGuid": "6429",
+          "productGuid": "2097",
+          "nameEn": "Cockles",
+          "nameZh": "鸟蛤",
+          "rate": 0.0132,
+          "goodId": "cockles"
+        },
+        {
+          "needGuid": "6424",
+          "productGuid": "2108",
+          "nameEn": "Eels",
+          "nameZh": "鳗鱼",
+          "rate": 0.0112,
+          "goodId": "eels"
+        },
+        {
+          "needGuid": "6437",
+          "productGuid": "2159",
+          "nameEn": "Reed Shoes",
+          "nameZh": "芦苇鞋",
+          "rate": 0.00542,
+          "goodId": "reed_shoes"
+        },
+        {
+          "needGuid": "6438",
+          "productGuid": "2141",
+          "nameEn": "Tunics",
+          "nameZh": "丘尼卡",
+          "rate": 0.01119,
+          "goodId": "tunics"
+        },
+        {
+          "needGuid": "71187",
+          "productGuid": "2139",
+          "nameEn": "Garum",
+          "nameZh": "鱼酱",
+          "rate": 0.00606,
+          "goodId": "garum"
+        },
+        {
+          "needGuid": "6430",
+          "productGuid": "2153",
+          "nameEn": "Cheese",
+          "nameZh": "奶酪",
+          "rate": 0.005245,
+          "goodId": "cheese"
+        },
+        {
+          "needGuid": "6431",
+          "productGuid": "2154",
+          "nameEn": "Beer",
+          "nameZh": "啤酒",
+          "rate": 0.00968,
+          "goodId": "beer"
+        },
+        {
+          "needGuid": "6439",
+          "productGuid": "2158",
+          "nameEn": "Trousers",
+          "nameZh": "裤子",
+          "rate": 0.00738,
+          "goodId": "trousers"
+        },
+        {
+          "needGuid": "6442",
+          "productGuid": "2157",
+          "nameEn": "Torcs",
+          "nameZh": "颈环",
+          "rate": 0.007405,
+          "goodId": "torcs"
+        },
+        {
+          "needGuid": "157047",
+          "productGuid": "151694",
+          "nameEn": "Kollurion",
+          "nameZh": "眼影墨",
+          "rate": 0.0061,
+          "goodId": null
+        },
+        {
+          "needGuid": "55946",
+          "productGuid": "55954",
+          "nameEn": "Drinking Horns",
+          "nameZh": "角杯",
+          "rate": 0.005,
+          "goodId": "drinking_horns"
+        },
+        {
+          "needGuid": "6453",
+          "productGuid": "31706",
+          "nameEn": "Clan Shields",
+          "nameZh": "家族盾牌",
+          "rate": 0.0059,
+          "goodId": "clan_shields"
+        },
+        {
+          "needGuid": "157048",
+          "productGuid": "151699",
+          "nameEn": "Apotropaic Talismans",
+          "nameZh": "辟邪护符",
+          "rate": 0.005333,
+          "goodId": null
+        },
+        {
+          "needGuid": "6432",
+          "productGuid": "31768",
+          "nameEn": "Roast Beef",
+          "nameZh": "烤牛肉",
+          "rate": 0.00519,
+          "goodId": "roast_beef"
+        },
+        {
+          "needGuid": "8423",
+          "productGuid": "2138",
+          "nameEn": "Wine",
+          "nameZh": "葡萄酒",
+          "rate": 0.012902,
+          "goodId": "wine"
+        },
+        {
+          "needGuid": "157049",
+          "productGuid": "151690",
+          "nameEn": "Blue Lotus Tea",
+          "nameZh": "蓝莲花茶",
+          "rate": 0.007033,
+          "goodId": null
+        },
+        {
+          "needGuid": "6441",
+          "productGuid": "2161",
+          "nameEn": "Cloaks",
+          "nameZh": "斗篷",
+          "rate": 0.008745,
+          "goodId": "cloaks"
+        },
+        {
+          "needGuid": "6440",
+          "productGuid": "31707",
+          "nameEn": "Fur Hats",
+          "nameZh": "皮毛帽",
+          "rate": 0.00532,
+          "goodId": "fur_hats"
+        },
+        {
+          "needGuid": "174425",
+          "productGuid": "2146",
+          "nameEn": "Necklaces",
+          "nameZh": "项链",
+          "rate": 0.0054645,
+          "goodId": "necklaces"
+        },
+        {
+          "needGuid": "6454",
+          "productGuid": "2163",
+          "nameEn": "Chariots",
+          "nameZh": "战车",
+          "rate": 0.005102,
+          "goodId": "chariots"
+        },
+        {
+          "needGuid": "6452",
+          "productGuid": "2151",
+          "nameEn": "Fine Glass",
+          "nameZh": "精致玻璃",
+          "rate": 0.005303,
+          "goodId": "fine_glass"
+        },
+        {
+          "needGuid": "145226",
+          "productGuid": "145221",
+          "nameEn": "Latrunculi Sets",
+          "nameZh": "强盗棋棋具",
+          "rate": 0.005333,
+          "goodId": null
+        }
+      ]
+    },
+    "149684": {
+      "region": "Egyptian",
+      "nameEn": "Thresher",
+      "nameZh": "打谷工",
+      "residenceNameEn": "Thresher Residence",
+      "residenceNameZh": "打谷工住所",
+      "needs": [
+        {
+          "needGuid": "149798",
+          "productGuid": "151680",
+          "nameEn": "Dates",
+          "nameZh": "椰枣",
+          "rate": 0.01785,
+          "goodId": null
+        },
+        {
+          "needGuid": "151715",
+          "productGuid": "2136",
+          "nameEn": "Porridge",
+          "nameZh": "粥",
+          "rate": 0.01388,
+          "goodId": "porridge"
+        },
+        {
+          "needGuid": "151725",
+          "productGuid": "151693",
+          "nameEn": "Wesekh Collars",
+          "nameZh": "宽项饰",
+          "rate": 0.00925333,
+          "goodId": null
+        },
+        {
+          "needGuid": "151726",
+          "productGuid": "2141",
+          "nameEn": "Tunics",
+          "nameZh": "丘尼卡",
+          "rate": 0.01785,
+          "goodId": "tunics"
+        }
+      ]
+    },
+    "150584": {
+      "region": "Egyptian",
+      "nameEn": "Potter",
+      "nameZh": "陶匠",
+      "residenceNameEn": "Potter Residence",
+      "residenceNameZh": "陶匠住所",
+      "needs": [
+        {
+          "needGuid": "149798",
+          "productGuid": "151680",
+          "nameEn": "Dates",
+          "nameZh": "椰枣",
+          "rate": 0.01376,
+          "goodId": null
+        },
+        {
+          "needGuid": "151715",
+          "productGuid": "2136",
+          "nameEn": "Porridge",
+          "nameZh": "粥",
+          "rate": 0.01136,
+          "goodId": "porridge"
+        },
+        {
+          "needGuid": "151725",
+          "productGuid": "151693",
+          "nameEn": "Wesekh Collars",
+          "nameZh": "宽项饰",
+          "rate": 0.00757333,
+          "goodId": null
+        },
+        {
+          "needGuid": "151726",
+          "productGuid": "2141",
+          "nameEn": "Tunics",
+          "nameZh": "丘尼卡",
+          "rate": 0.01376,
+          "goodId": "tunics"
+        },
+        {
+          "needGuid": "151716",
+          "productGuid": "151689",
+          "nameEn": "Stuffed Goose",
+          "nameZh": "填鹅",
+          "rate": 0.00644,
+          "goodId": null
+        },
+        {
+          "needGuid": "151717",
+          "productGuid": "2154",
+          "nameEn": "Beer",
+          "nameZh": "啤酒",
+          "rate": 0.01154,
+          "goodId": "beer"
+        },
+        {
+          "needGuid": "151728",
+          "productGuid": "151695",
+          "nameEn": "Shentis",
+          "nameZh": "缠腰布",
+          "rate": 0.00662,
+          "goodId": null
+        },
+        {
+          "needGuid": "151727",
+          "productGuid": "151694",
+          "nameEn": "Kollurion",
+          "nameZh": "眼影墨",
+          "rate": 0.00719,
+          "goodId": null
+        },
+        {
+          "needGuid": "151731",
+          "productGuid": "151699",
+          "nameEn": "Apotropaic Talismans",
+          "nameZh": "辟邪护符",
+          "rate": 0.00615,
+          "goodId": null
+        },
+        {
+          "needGuid": "151732",
+          "productGuid": "151700",
+          "nameEn": "Oil Lamps",
+          "nameZh": "油灯",
+          "rate": 0.0065,
+          "goodId": null
+        },
+        {
+          "needGuid": "157054",
+          "productGuid": "55954",
+          "nameEn": "Drinking Horns",
+          "nameZh": "角杯",
+          "rate": 0.006,
+          "goodId": "drinking_horns"
+        },
+        {
+          "needGuid": "151753",
+          "productGuid": "145220",
+          "nameEn": "Statuettes",
+          "nameZh": "小雕像",
+          "rate": 0.003529,
+          "goodId": null
+        }
+      ]
+    },
+    "150585": {
+      "region": "Egyptian",
+      "nameEn": "Chanter",
+      "nameZh": "吟诵者",
+      "residenceNameEn": "Chanter Residence",
+      "residenceNameZh": "吟诵者住所",
+      "needs": [
+        {
+          "needGuid": "149798",
+          "productGuid": "151680",
+          "nameEn": "Dates",
+          "nameZh": "椰枣",
+          "rate": 0.0112,
+          "goodId": null
+        },
+        {
+          "needGuid": "151715",
+          "productGuid": "2136",
+          "nameEn": "Porridge",
+          "nameZh": "粥",
+          "rate": 0.00962,
+          "goodId": "porridge"
+        },
+        {
+          "needGuid": "151725",
+          "productGuid": "151693",
+          "nameEn": "Wesekh Collars",
+          "nameZh": "宽项饰",
+          "rate": 0.00641333,
+          "goodId": null
+        },
+        {
+          "needGuid": "151726",
+          "productGuid": "2141",
+          "nameEn": "Tunics",
+          "nameZh": "丘尼卡",
+          "rate": 0.01119,
+          "goodId": "tunics"
+        },
+        {
+          "needGuid": "151716",
+          "productGuid": "151689",
+          "nameEn": "Stuffed Goose",
+          "nameZh": "填鹅",
+          "rate": 0.0053,
+          "goodId": null
+        },
+        {
+          "needGuid": "151717",
+          "productGuid": "2154",
+          "nameEn": "Beer",
+          "nameZh": "啤酒",
+          "rate": 0.00968,
+          "goodId": "beer"
+        },
+        {
+          "needGuid": "151728",
+          "productGuid": "151695",
+          "nameEn": "Shentis",
+          "nameZh": "缠腰布",
+          "rate": 0.005685,
+          "goodId": null
+        },
+        {
+          "needGuid": "151727",
+          "productGuid": "151694",
+          "nameEn": "Kollurion",
+          "nameZh": "眼影墨",
+          "rate": 0.0061,
+          "goodId": null
+        },
+        {
+          "needGuid": "151731",
+          "productGuid": "151699",
+          "nameEn": "Apotropaic Talismans",
+          "nameZh": "辟邪护符",
+          "rate": 0.005333,
+          "goodId": null
+        },
+        {
+          "needGuid": "151732",
+          "productGuid": "151700",
+          "nameEn": "Oil Lamps",
+          "nameZh": "油灯",
+          "rate": 0.0056,
+          "goodId": null
+        },
+        {
+          "needGuid": "157054",
+          "productGuid": "55954",
+          "nameEn": "Drinking Horns",
+          "nameZh": "角杯",
+          "rate": 0.006,
+          "goodId": "drinking_horns"
+        },
+        {
+          "needGuid": "151753",
+          "productGuid": "145220",
+          "nameEn": "Statuettes",
+          "nameZh": "小雕像",
+          "rate": 0.003529,
+          "goodId": null
+        },
+        {
+          "needGuid": "151719",
+          "productGuid": "151691",
+          "nameEn": "Kayk",
+          "nameZh": "糕点",
+          "rate": 0.006503,
+          "goodId": null
+        },
+        {
+          "needGuid": "151718",
+          "productGuid": "151690",
+          "nameEn": "Blue Lotus Tea",
+          "nameZh": "蓝莲花茶",
+          "rate": 0.007035,
+          "goodId": null
+        },
+        {
+          "needGuid": "151729",
+          "productGuid": "151696",
+          "nameEn": "Kalasirises",
+          "nameZh": "卡拉西里斯长裙",
+          "rate": 0.006166,
+          "goodId": null
+        },
+        {
+          "needGuid": "151730",
+          "productGuid": "151697",
+          "nameEn": "Perfumed Oils",
+          "nameZh": "芬芳精油",
+          "rate": 0.00643,
+          "goodId": null
+        },
+        {
+          "needGuid": "157055",
+          "productGuid": "2161",
+          "nameEn": "Cloaks",
+          "nameZh": "斗篷",
+          "rate": 0.008745,
+          "goodId": "cloaks"
+        },
+        {
+          "needGuid": "151733",
+          "productGuid": "151701",
+          "nameEn": "Sistrums",
+          "nameZh": "叉铃",
+          "rate": 0.004261,
+          "goodId": null
+        },
+        {
+          "needGuid": "151735",
+          "productGuid": "2151",
+          "nameEn": "Fine Glass",
+          "nameZh": "精致玻璃",
+          "rate": 0.005303,
+          "goodId": "fine_glass"
+        },
+        {
+          "needGuid": "151736",
+          "productGuid": "2162",
+          "nameEn": "Handmirrors",
+          "nameZh": "手镜",
+          "rate": 0.005259,
+          "goodId": "handmirrors"
+        }
+      ]
+    },
+    "150586": {
+      "region": "Egyptian",
+      "nameEn": "Scribe",
+      "nameZh": "抄写员",
+      "residenceNameEn": "Scribe Residence",
+      "residenceNameZh": "抄写员住所",
+      "needs": [
+        {
+          "needGuid": "149798",
+          "productGuid": "151680",
+          "nameEn": "Dates",
+          "nameZh": "椰枣",
+          "rate": 0.01376,
+          "goodId": null
+        },
+        {
+          "needGuid": "151715",
+          "productGuid": "2136",
+          "nameEn": "Porridge",
+          "nameZh": "粥",
+          "rate": 0.01136,
+          "goodId": "porridge"
+        },
+        {
+          "needGuid": "151725",
+          "productGuid": "151693",
+          "nameEn": "Wesekh Collars",
+          "nameZh": "宽项饰",
+          "rate": 0.00757333,
+          "goodId": null
+        },
+        {
+          "needGuid": "151726",
+          "productGuid": "2141",
+          "nameEn": "Tunics",
+          "nameZh": "丘尼卡",
+          "rate": 0.01376,
+          "goodId": "tunics"
+        },
+        {
+          "needGuid": "151739",
+          "productGuid": "2137",
+          "nameEn": "Bread",
+          "nameZh": "面包",
+          "rate": 0.016185,
+          "goodId": "bread"
+        },
+        {
+          "needGuid": "151738",
+          "productGuid": "2153",
+          "nameEn": "Cheese",
+          "nameZh": "奶酪",
+          "rate": 0.00679,
+          "goodId": "cheese"
+        },
+        {
+          "needGuid": "151744",
+          "productGuid": "2144",
+          "nameEn": "Sandals",
+          "nameZh": "凉鞋",
+          "rate": 0.00644,
+          "goodId": "sandals"
+        },
+        {
+          "needGuid": "151745",
+          "productGuid": "2143",
+          "nameEn": "Soap",
+          "nameZh": "肥皂",
+          "rate": 0.01425,
+          "goodId": "soap"
+        },
+        {
+          "needGuid": "151746",
+          "productGuid": "2156",
+          "nameEn": "Brooches",
+          "nameZh": "胸针",
+          "rate": 0.006545,
+          "goodId": "brooches"
+        },
+        {
+          "needGuid": "151749",
+          "productGuid": "151702",
+          "nameEn": "Scribing Sets",
+          "nameZh": "抄写用具",
+          "rate": 0.004642,
+          "goodId": null
+        },
+        {
+          "needGuid": "151750",
+          "productGuid": "2149",
+          "nameEn": "Olive Oil",
+          "nameZh": "橄榄油",
+          "rate": 0.008475,
+          "goodId": "olive_oil"
+        }
+      ]
+    },
+    "150587": {
+      "region": "Egyptian",
+      "nameEn": "Gymnasiarch",
+      "nameZh": "体育官",
+      "residenceNameEn": "Gymnasiarch Residence",
+      "residenceNameZh": "体育官住所",
+      "needs": [
+        {
+          "needGuid": "149798",
+          "productGuid": "151680",
+          "nameEn": "Dates",
+          "nameZh": "椰枣",
+          "rate": 0.0112,
+          "goodId": null
+        },
+        {
+          "needGuid": "151715",
+          "productGuid": "2136",
+          "nameEn": "Porridge",
+          "nameZh": "粥",
+          "rate": 0.00962,
+          "goodId": "porridge"
+        },
+        {
+          "needGuid": "151725",
+          "productGuid": "151693",
+          "nameEn": "Wesekh Collars",
+          "nameZh": "宽项饰",
+          "rate": 0.00641333,
+          "goodId": null
+        },
+        {
+          "needGuid": "151726",
+          "productGuid": "2141",
+          "nameEn": "Tunics",
+          "nameZh": "丘尼卡",
+          "rate": 0.01119,
+          "goodId": "tunics"
+        },
+        {
+          "needGuid": "151739",
+          "productGuid": "2137",
+          "nameEn": "Bread",
+          "nameZh": "面包",
+          "rate": 0.013725,
+          "goodId": "bread"
+        },
+        {
+          "needGuid": "151738",
+          "productGuid": "2153",
+          "nameEn": "Cheese",
+          "nameZh": "奶酪",
+          "rate": 0.005535,
+          "goodId": "cheese"
+        },
+        {
+          "needGuid": "151744",
+          "productGuid": "2144",
+          "nameEn": "Sandals",
+          "nameZh": "凉鞋",
+          "rate": 0.0053,
+          "goodId": "sandals"
+        },
+        {
+          "needGuid": "151745",
+          "productGuid": "2143",
+          "nameEn": "Soap",
+          "nameZh": "肥皂",
+          "rate": 0.01151,
+          "goodId": "soap"
+        },
+        {
+          "needGuid": "151746",
+          "productGuid": "2156",
+          "nameEn": "Brooches",
+          "nameZh": "胸针",
+          "rate": 0.00537,
+          "goodId": "brooches"
+        },
+        {
+          "needGuid": "151749",
+          "productGuid": "151702",
+          "nameEn": "Scribing Sets",
+          "nameZh": "抄写用具",
+          "rate": 0.004022,
+          "goodId": null
+        },
+        {
+          "needGuid": "151750",
+          "productGuid": "2149",
+          "nameEn": "Olive Oil",
+          "nameZh": "橄榄油",
+          "rate": 0.00699,
+          "goodId": "olive_oil"
+        },
+        {
+          "needGuid": "151740",
+          "productGuid": "151692",
+          "nameEn": "Rare Meat Platters",
+          "nameZh": "珍稀肉碟",
+          "rate": 0.005083,
+          "goodId": null
+        },
+        {
+          "needGuid": "151741",
+          "productGuid": "2138",
+          "nameEn": "Wine",
+          "nameZh": "葡萄酒",
+          "rate": 0.01356,
+          "goodId": "wine"
+        },
+        {
+          "needGuid": "157056",
+          "productGuid": "2155",
+          "nameEn": "Bird Tongues in Aspic",
+          "nameZh": "鸟舌肉冻",
+          "rate": 0.00669,
+          "goodId": "bird_tongues_in_aspic"
+        },
+        {
+          "needGuid": "151747",
+          "productGuid": "2146",
+          "nameEn": "Necklaces",
+          "nameZh": "项链",
+          "rate": 0.006536,
+          "goodId": "necklaces"
+        },
+        {
+          "needGuid": "151748",
+          "productGuid": "151698",
+          "nameEn": "Milk of Poppea",
+          "nameZh": "波佩娅牛奶",
+          "rate": 0.004833,
+          "goodId": null
+        },
+        {
+          "needGuid": "157057",
+          "productGuid": "31708",
+          "nameEn": "Wigs",
+          "nameZh": "假发",
+          "rate": 0.00637,
+          "goodId": "wigs"
+        },
+        {
+          "needGuid": "151751",
+          "productGuid": "151703",
+          "nameEn": "Ivory Caskets",
+          "nameZh": "象牙匣",
+          "rate": 0.005848,
+          "goodId": null
+        },
+        {
+          "needGuid": "151752",
+          "productGuid": "2147",
+          "nameEn": "Loungers",
+          "nameZh": "躺椅",
+          "rate": 0.005121,
+          "goodId": "loungers"
+        }
+      ]
+    }
+  }
+}

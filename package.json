@@ -2,21 +2,24 @@
   "name": "anno117-calculator-tools",
   "version": "1.0.0",
   "description": "Tools for Anno 117 Calculator",
+  "type": "module",
   "scripts": {
-    "dev": "bun run devserver.ts --dev",
-    "build": "bun run devserver.ts --build",
-    "commit": "bun run devserver.ts --build --commit",
-    "list": "bun run devserver.ts"
+    "dev": "tsx devserver.ts --dev",
+    "build": "tsx devserver.ts --build",
+    "commit": "tsx devserver.ts --build --commit",
+    "list": "tsx devserver.ts",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@types/bun": "latest",
-    "@types/node": "^25.5.0"
+    "@types/node": "^25.5.0",
+    "@types/pako": "^2.0.3",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.0"
   },
   "private": true,
-  "peerDependencies": {
-    "typescript": "^5"
-  },
   "dependencies": {
+    "pako": "^2.1.0",
     "pre-commit": "^1.2.2"
   }
 }

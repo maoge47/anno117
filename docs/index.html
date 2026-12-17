@@ -37,12 +37,20 @@
 
     <!-- Preload Critical Resources -->
     <link rel="preload" href="./assets/productions/list.json" as="fetch">
-    <link rel="preload" href="./logo_small-wgnnrks4.png" as="image">
+    <link rel="preload" href="./assets/images/logo_small.png" as="image">
 
-    
-    <link rel="manifest" href="./manifest-8f177m3y.json">
-    <link rel="icon" type="image/png" sizes="48x48" href="./anno_icon-yvqbccw1.png">
-    <link rel="apple-touch-icon" href="./anno_icon-yvqbccw1.png">
+    <script>
+        // Apply the saved skin before first paint to avoid a theme flash.
+        try {
+            var savedSkin = localStorage.getItem('anno117_skin');
+            if (savedSkin) document.documentElement.dataset.skin = savedSkin;
+        } catch (e) { }
+    </script>
+
+    <link rel="stylesheet" href="./css/theme.css">
+    <link rel="manifest" href="./assets/data/manifest.json">
+    <link rel="icon" type="image/png" sizes="48x48" href="./assets/images/anno_icon.png">
+    <link rel="apple-touch-icon" href="./assets/images/anno_icon.png">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -65,89 +73,74 @@
       }
     }
     </script>
-<link rel="stylesheet" crossorigin href="./chunk-kjwmpayy.css"><script type="module" crossorigin src="./chunk-kemqk55r.js"></script></head>
+</head>
 
 <body>
     <header>
-        <img src="./logo_small-wgnnrks4.png" alt="Anno 117 Logo">
-        <h1 style="display: none;">Anno 117 Production Calculator</h1>
-        <button id="region-toggle-btn" class="region-toggle-btn" aria-label="Toggle Region">
-            <img src="./latium-7rencj8v.webp" alt="Region Icon" class="region-icon">
-            <span class="region-text">Latium</span>
+        <img src="./assets/images/logo_small.png" alt="Anno 117 Logo">
+        <h1 style="display: none;" data-i18n="Anno 117 Production Calculator">Anno 117 Production Calculator</h1>
+        <button id="region-toggle-btn" class="region-toggle-btn" aria-label="Toggle Region" data-i18n-aria-label="Toggle Region">
+            <img src="./assets/icons/latium.webp" alt="Region Icon" class="region-icon">
+            <span class="region-text" data-i18n="Latium">Latium</span>
         </button>
-        <button id="info-toggle" class="info-button" aria-label="About">
-            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
-                stroke="currentColor" fill="currentColor">
-                <path
-                    d="M480-280q17 0 28.5-11.5T520-320v-160q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480v160q0 17 11.5 28.5T480-280Zm0-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z" />
-            </svg>
-            <span class="button-text">About</span>
-        </button>
-        <button id="saved-store-toggle" class="saved-store-button" aria-label="Open Storage">
-            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
-                stroke="currentColor" fill="currentColor">
-                <path
-                    d="M200-160q-33 0-56.5-23.5T120-240v-560q0-33 23.5-56.5T200-880h560q33 0 56.5 23.5T840-800v284q-10-2-19.5-3t-20.5-1h-40v-280H200v560h124q4 22 10.5 42t17.5 38H200Zm0-120v40-560 520Zm80-40h44q8-49 35-90.5t69-69.5H280v160Zm0-240h160v-160H280v160Zm280 440q-66 0-113-47t-47-113q0-66 47-113t113-47h80v80h-80q-33 0-56.5 23.5T480-280q0 33 23.5 56.5T560-200h80v80h-80Zm-40-440h160v-160H520v160Zm40 320v-80h240v80H560Zm160 120v-80h80q33 0 56.5-23.5T880-280q0-33-23.5-56.5T800-360h-80v-80h80q66 0 113 46.5T960-280q0 66-47 113t-113 47h-80Z" />
-            </svg>
-
-            <span class="button-text">Storage</span>
-        </button>
+        <div id="skin-picker-root"></div>
+        <button id="lang-toggle" class="lang-button" aria-label="Switch language" data-i18n-aria-label="Switch language">中文</button>
     </header>
     <main>
-        <section class="calculator-section">
+        <nav class="main-tabs" role="tablist" aria-label="Main views">
+            <button id="tab-save-analysis" class="tab-button active" type="button" role="tab" aria-selected="true" data-i18n="Save Analysis">Save Analysis</button>
+            <button id="tab-calculator" class="tab-button" type="button" role="tab" aria-selected="false" data-i18n="Production Calculator">Production Calculator</button>
+        </nav>
+
+        <section id="save-analysis-page" class="save-analysis-page">
+            <div class="save-analysis-toolbar">
+                <div class="save-analysis-upload">
+                    <input id="save-analysis-file" type="file" accept=".a8s" />
+                </div>
+                <div class="share-controls">
+                    <button id="save-analysis-publish" class="publish-button" type="button" data-i18n="Publish for phone">Publish for phone</button>
+                    <span id="save-analysis-publish-status" class="publish-status"></span>
+                </div>
+                <div id="save-analysis-status" class="save-analysis-status"></div>
+            </div>
+            <div class="save-analysis-nav">
+                <div class="save-subtabs" role="tablist" aria-label="Analysis views">
+                    <button class="subtab-button active" type="button" role="tab" aria-selected="true" data-analysis-view="overview" data-i18n="Overview">Overview</button>
+                    <button class="subtab-button" type="button" role="tab" aria-selected="false" data-analysis-view="buildings" data-i18n="Production buildings">Production buildings</button>
+                    <button class="subtab-button" type="button" role="tab" aria-selected="false" data-analysis-view="islands" data-i18n="Island supply &amp; demand">Island supply &amp; demand</button>
+                    <button class="subtab-button" type="button" role="tab" aria-selected="false" data-analysis-view="routes" data-i18n="Trade routes">Trade routes</button>
+                    <button class="subtab-button" type="button" role="tab" aria-selected="false" data-analysis-view="linkage" data-i18n="Supply &amp; routes">Supply &amp; routes</button>
+                    <button class="subtab-button" type="button" role="tab" aria-selected="false" data-analysis-view="alerts" data-i18n="Arrival alerts">Arrival alerts</button>
+                </div>
+                <details class="save-help">
+                    <summary data-i18n="How it works">How it works</summary>
+                    <div class="save-help-body">
+                        <p data-i18n="Choose an Anno 117 save file (.a8s). The file is read locally in your browser and is never modified.">Choose an Anno 117 save file (.a8s). The file is read locally in your browser and is never modified.</p>
+                        <p data-i18n="Population is counted from your islands. In Anno 117, goods consumption depends on the number of residences, so demand is residences × the game consumption rate. Buildings use the selected productivity boosts and are rounded up.">Population is counted from your islands. In Anno 117, goods consumption depends on the number of residences, so demand is residences × the game consumption rate. Buildings use the selected productivity boosts and are rounded up.</p>
+                        <p data-i18n="Resident demand is calculated from each island's residences. Local capacity is based on existing buildings on that island, with blueprints listed separately. Balance = local capacity − resident demand. Transfer advice only considers existing buildings.">Resident demand is calculated from each island's residences. Local capacity is based on existing buildings on that island, with blueprints listed separately. Balance = local capacity − resident demand. Transfer advice only considers existing buildings.</p>
+                        <p data-i18n="Shipping estimate: straight-line distance × detour factor; round trip = 2 × sailing time + 2 port stops; suggested batch = ceil(1.1 × shortage × (round trip + 1)), with one 50-unit slot per island. Local build = buildings needed to cover the shortage locally.">Shipping estimate: straight-line distance × detour factor; round trip = 2 × sailing time + 2 port stops; suggested batch = ceil(1.1 × shortage × (round trip + 1)), with one 50-unit slot per island. Local build = buildings needed to cover the shortage locally.</p>
+                        <p data-i18n="Trade routes are read from the save: each route's stations, load/unload goods per 50-unit slot, and the ship assigned to it with its hold contents and status. The audit flags routes without a ship, cargo that does not match the route setup, unused or overflowing slots, and load/unload mismatches.">Trade routes are read from the save: each route's stations, load/unload goods per 50-unit slot, and the ship assigned to it with its hold contents and status. The audit flags routes without a ship, cargo that does not match the route setup, unused or overflowing slots, and load/unload mismatches.</p>
+                        <p data-i18n="Supply-route linkage compares each consumable shortage and its suggested shipping batch with the player's configured trade route slots: each slot carries 50 units and is matched by load/unload station and slot index. It reports covered, capacity-short, uncovered and source-short gaps, suggests idle ships, and flags route legs whose source has no surplus or whose destination has no shortage.">Supply-route linkage compares each consumable shortage and its suggested shipping batch with the player's configured trade route slots: each slot carries 50 units and is matched by load/unload station and slot index. It reports covered, capacity-short, uncovered and source-short gaps, suggests idle ships, and flags route legs whose source has no surplus or whose destination has no shortage.</p>
+                        <p data-i18n="Arrival alerts compare the arrival per trip (route slots × 50) with one cycle of consumption (round trip + 1 min). Arrivals below 90% of cycle use flag a shortage risk; arrivals above the suggested batch on a pure consumer island or above half of the island's warehouse capacity flag an overflow risk. Warehouse capacity is the sum of StorageCapacityRegistered on built warehouse buildings of the island. Current per-good stock is not decoded from the save yet, so no stock countdown is shown.">Arrival alerts compare the arrival per trip (route slots × 50) with one cycle of consumption (round trip + 1 min). Arrivals below 90% of cycle use flag a shortage risk; arrivals above the suggested batch on a pure consumer island or above half of the island's warehouse capacity flag an overflow risk. Warehouse capacity is the sum of StorageCapacityRegistered on built warehouse buildings of the island. Current per-good stock is not decoded from the save yet, so no stock countdown is shown.</p>
+                    </div>
+                </details>
+            </div>
+            <div id="save-analysis-results" class="save-analysis-results"></div>
+        </section>
+
+        <section id="calculator-page" class="calculator-section hidden">
             <div class="calculator-layout">
                 <div id="selection-container">
-                    <h3>Select a Good</h3>
+                    <h3 data-i18n="Select a Good">Select a Good</h3>
                 </div>
                 <div id="calculator-container" class="hidden">
-                    <p class="info-note">Select a good from the table to view its production chain details.</p>
+                    <p class="info-note" data-i18n="Select a good from the table to view its production chain details.">Select a good from the table to view its production chain details.</p>
                 </div>
-            </div>
-            <div id="saved-store-panel" class="saved-store-panel hidden">
-                <div class="saved-store-header">
-                    <h2>Storage</h2>
-                    <button id="saved-store-close" class="saved-store-close" aria-label="Close Storage">×</button>
-                </div>
-                <div id="saved-store-content" class="saved-store-content"></div>
             </div>
         </section>
-        <!-- Info Modal -->
-        <div id="info-modal" class="modal hidden">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h2>About Anno 117 Production Calculator</h2>
-                    <button id="info-close" class="modal-close" aria-label="Close">&times;</button>
-                </div>
-                <div class="modal-body">
-                    <p>This free Anno 117 production calculator helps you plan and optimize production chains. Calculate
-                        building requirements, view production times, and visualize dependency graphs for all goods in
-                        Anno 117: Pax Romana. Perfect for planning your empire's economy and maximizing efficiency.</p>
-                    <h3>Features</h3>
-                    <ul>
-                        <li><strong>Interactive Production Chains:</strong> Visualize complete dependency graphs for all
-                            Anno 117 products</li>
-                        <li><strong>Building Calculator:</strong> Calculate exact building counts needed for target
-                            production rates</li>
-                        <li><strong>Aqueduct Support:</strong> Factor in productivity bonuses from Aqua Arborica and
-                            Field Irrigation</li>
-                        <li><strong>Recommended Ratios:</strong> Get optimal building ratios for balanced production
-                        </li>
-                        <li><strong>Cost Analysis:</strong> View total building costs and maintenance requirements</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
 
     </main>
-    <footer>
-        <p><strong>Tip:</strong> On touch, drag with one finger to pan and pinch to zoom. On desktop, hold right mouse
-            button to pan and use the mouse wheel to zoom.</p>
-        <p>Developed by AgentQuack. Not affiliated with Ubisoft or Ubisoft Mainz. All trademarks are the property of
-            their respective owners. Visit the <a href="https://github.com/agentquackyt/Anno117Calculator"
-                target="_blank" rel="noopener noreferrer">GitHub repository</a> for source code and updates.</p>
-    </footer>
-    
+    <script type="module" src="./ts/entry.js"></script>
 </body>
 
 </html>

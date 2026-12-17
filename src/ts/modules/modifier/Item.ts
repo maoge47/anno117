@@ -1,6 +1,7 @@
 import type { Goods } from '../../types/Goods';
 import { GoodsRepository } from '../GoodRepository';
 import { ModifierRegistry } from '../ModifierRegistry';
+import { t, tName } from '../i18n';
 import {
 	AbstractProductionModifier,
 	type ModifierDefinition,
@@ -85,8 +86,8 @@ class Item extends AbstractProductionModifier {
 					const icon = item.iconFilename ? `items/${item.iconFilename}` : 'infrastructure/coastal.png';
 					toggles.push({
 						key: this.getItemKey(chain.id, item.guid),
-						label: item.displayName,
-						description: `${chain.displayName}: +${this.formatPercent(pct)} productivity`,
+						label: tName(item.displayName),
+						description: t('{name}: +{percent} productivity', { name: tName(chain.displayName), percent: this.formatPercent(pct) }),
 						icon,
 					});
 				}

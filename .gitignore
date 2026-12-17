@@ -3,3 +3,7 @@
 
 # dependencies (bun install)
 node_modules
+
+# local agent workspace data / runtime shared analysis
+.workbuddy-ai/
+.shared/

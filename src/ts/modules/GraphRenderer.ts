@@ -2,6 +2,7 @@ import type { Goods } from '../types/Goods';
 import type { RecipeListItem } from '../types/RecipeList';
 import { ProductionCalculator } from './ProductionCalculator';
 import { GoodsRepository } from './GoodRepository';
+import { t, tName } from './i18n';
 
 const CENTER_X = 200;
 const CENTER_Y = 40;
@@ -279,7 +280,7 @@ export class GraphRenderer {
             x,
             y,
             textAlign,
-            label: good.displayName || good.id,
+            label: tName(good.displayName || good.id),
             buildings: buildings.toFixed(2),
             depth,
             maxDepth,
@@ -294,7 +295,7 @@ export class GraphRenderer {
         labelText.setAttribute('class', 'graph-text');
         labelText.setAttribute('data-role', 'label');
         labelText.setAttribute('data-good-id', good.id || '');
-        labelText.textContent = good.displayName || good.id || 'good';
+        labelText.textContent = tName(good.displayName || good.id) || t('good');
         group.appendChild(labelText);
 
         const buildingText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
@@ -643,8 +644,8 @@ export class GraphRenderer {
         const header = document.createElement('div');
         header.className = 'metadata-header';
         header.innerHTML = `
-            <img src="./assets/icons/${good.icon || good.id}.png" alt="${good.displayName}" class="metadata-icon" onerror="this.style.display='none';"/>
-            <h4>${good.displayName || good.id}</h4>
+            <img src="./assets/icons/${good.icon || good.id}.png" alt="${tName(good.displayName)}" class="metadata-icon" onerror="this.style.display='none';"/>
+            <h4>${tName(good.displayName || good.id)}</h4>
         `;
         content.appendChild(header);
 
@@ -656,11 +657,11 @@ export class GraphRenderer {
             const productivity = currentTarget.productionData.productivity;
             const productivityInfo = document.createElement('div');
             productivityInfo.className = 'metadata-row';
-            productivityInfo.innerHTML = `<strong>Productivity:</strong> ${((productivity * 100) * Math.min(buildings, 1)).toFixed(0)}%`;
+            productivityInfo.innerHTML = `<strong>${t('Productivity:')}</strong> ${((productivity * 100) * Math.min(buildings, 1)).toFixed(0)}%`;
             content.appendChild(productivityInfo);
         }
 
-        countInfo.innerHTML = `<strong>Required:</strong> ${buildings ? buildings.toFixed(2) : '0.00'}x`;
+        countInfo.innerHTML = `<strong>${t('Required:')}</strong> ${buildings ? buildings.toFixed(2) : '0.00'}x`;
         content.appendChild(countInfo);
 
         // Helper to render cost list
@@ -679,7 +680,7 @@ export class GraphRenderer {
             validCosts.forEach(([resource, amount]) => {
                 const item = document.createElement('div');
                 item.className = 'cost-resource';
-                const label = resource.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+                const label = t(resource.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()));
                 item.innerHTML = `<img src="./assets/icons/${resource}.png" alt="${label}" class="cost-icon-small" onerror="this.style.display='none';"/><span>${amount}</span>`;
 
                 item.addEventListener('mouseenter', () => {
@@ -704,10 +705,10 @@ export class GraphRenderer {
         };
 
         // Costs
-        const buildingCostEl = renderCostList('Construction Cost', buildingCost);
+        const buildingCostEl = renderCostList(t('Construction Cost'), buildingCost);
         if (buildingCostEl) content.appendChild(buildingCostEl);
 
-        const maintenanceCostEl = renderCostList('Maintenance', maintenanceCost);
+        const maintenanceCostEl = renderCostList(t('Maintenance'), maintenanceCost);
         if (maintenanceCostEl) content.appendChild(maintenanceCostEl);
 
         infoContainer.appendChild(content);

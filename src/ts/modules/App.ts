@@ -4,6 +4,7 @@ import { ProductionCalculator } from './ProductionCalculator';
 import { GraphRenderer } from './GraphRenderer';
 import { GoodsListView, ProductionChainView } from './ProductionChainView';
 import { Item } from './modifier/Item';
+import { t } from './i18n';
 import type { RecipeListItem } from '../types/RecipeList';
 import type { Goods } from '../types/Goods';
 
@@ -143,7 +144,7 @@ export class App {
 
         const updateButtonState = (region: string) => {
             if (icon) icon.src = region === 'Roman' ? './assets/icons/latium.webp' : './assets/icons/albion.webp';
-            if (text) text.textContent = region === 'Roman' ? 'Latium' : 'Albion';
+            if (text) text.textContent = region === 'Roman' ? t('Latium') : t('Albion');
         };
 
         const setRegion = (region: string) => {
@@ -193,7 +194,7 @@ export class App {
             this.updateGoodsList();
         } catch (error) {
             console.error('Error loading goods list:', error);
-            this.goodsListView.showError('Error loading goods list. Please try again later.');
+            this.goodsListView.showError(t('Error loading goods list. Please try again later.'));
         }
     }
 
@@ -266,7 +267,7 @@ export class App {
                 const icon = toggleBtn?.querySelector<HTMLImageElement>('.region-icon');
                 const text = toggleBtn?.querySelector<HTMLElement>('.region-text');
                 if (icon) icon.src = region === 'Roman' ? './assets/icons/latium.webp' : './assets/icons/albion.webp';
-                if (text) text.textContent = region === 'Roman' ? 'Latium' : 'Albion';
+                if (text) text.textContent = region === 'Roman' ? t('Latium') : t('Albion');
             }
         }
 

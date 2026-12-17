@@ -1,247 +1,59 @@
-# Anno 117: Pax Romana Production Calculator
+# Anno 117 生产计算器
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-success?style=for-the-badge)](https://anno-calculator.org/)
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-blue?style=for-the-badge&logo=github)](https://github.com/agentquackyt/Anno117Calculator)
+一个面向《纪元 117：罗马和平》的网页工具，包含两个部分：
 
-> **The free production chain calculator and building planner for Anno 117: Pax Romana**
+- **存档分析**：上传 `.a8s` 存档，读取玩家岛屿人口、现有建筑、蓝图规划和生产力加成，计算各类生产建筑需要修多少。
+- **生产计算器**：查看商品生产链、依赖图、建筑配比和成本维护信息。
 
-Plan, optimize, and visualize your entire Roman empire's economy with interactive dependency graphs, precise building calculations, and advanced aqueduct support.
+所有存档解析都在浏览器本地完成，不会上传或修改存档文件。
 
----
+## 使用
 
-## Features
+### 本地运行
 
-### Interactive Production Chains
-- **Visual Dependency Graphs**: See the complete production chain for any good at a glance
-- **Drag & Zoom**: Navigate large production networks with right-click drag and mouse wheel zoom
-- **Real-time Updates**: Calculations update instantly as you adjust target production rates
+需要 Node.js 20.11 或更高版本。
 
-### Smart Building Calculator
-- **Precise Calculations**: Get exact building counts needed for target production rates
-- **Recommended Ratios**: One-click optimal building ratios for balanced production
-- **Fractional Buildings**: See decimal precision to understand when you're over/under producing
-
-### Aqueduct Support
-- **Aqua Arborica Integration**: Automatically factor in +50% productivity for plantations
-- **Field Irrigation Support**: Calculate with +50% productivity bonus for farms
-- **Toggle On/Off**: Flexible settings to plan with or without aqueduct bonuses
-
-### Cost Analysis
-- **Total Building Costs**: View combined construction costs for entire production chains
-- **Maintenance Tracking**: Calculate ongoing maintenance resource requirements
-- **Resource Breakdown**: See costs per resource type with visual icons
-
-### User-Friendly Interface
-- **Searchable Goods Grid**: Quickly find any product with instant search
-- **Icon-Based Navigation**: Beautiful visual interface with all Anno 117 icons
-- **Mobile Responsive**: Works seamlessly on desktop, tablet, and mobile devices
-
----
-
-## Live Demo
-
-**Visit the calculator:** [https://anno-calculator.org/](https://anno-calculator.org/)
-
-No installation required - works directly in your browser!
-
----
-
-## Screenshots
-
-### Main Interface
-Browse all available goods with visual icons and search functionality:
-- Grid layout with all Anno 117 products
-- Instant search filtering
-- One-click access to production chains
-
-### Production Chain View
-Complete visualization of production dependencies:
-- Interactive dependency graph
-- Building count calculations
-- Input/output timing
-- Fuel and resource requirements
-
-### Settings Panel
-Customize calculations to match your playstyle:
-- Enable/disable aqueduct bonuses
-- Aqua Arborica for plantations
-- Field Irrigation for farms
-
----
-
-## How to Use
-
-### 1. Select a Good
-- Browse the grid of available products
-- Use the search bar to quickly find specific goods
-- Click any icon to load its production chain
-
-### 2. Set Target Production
-- Enter your desired output per minute
-- Click "Recommended Ratio" for optimal balanced production
-- Watch building counts update in real-time
-
-### 3. Analyze the Chain
-- View the complete dependency graph
-- See all required input buildings
-- Check total construction and maintenance costs
-
-### 4. Optimize with Aqueducts
-- Open Settings (gear icon)
-- Enable aqueduct bonuses
-- Toggle Aqua Arborica or Field Irrigation as needed
-
-### 5. Navigate the Graph
-- **Right-click + Drag**: Move the graph around
-- **Mouse Wheel**: Zoom in/out
-- Visual indicators show fuel requirements and aqueduct bonuses
-
----
-
-## Technical Features
-
-### Built With
-- **Pure JavaScript**: No frameworks, fast and lightweight
-- **SVG Graphics**: Scalable, crisp visualizations
-- **Local Storage**: Settings persist between sessions
-- **Responsive CSS**: Mobile-first design approach
-
-### Game Data
-- Complete production data for Anno 117: Pax Romana
-- Accurate production times and building costs
-- All base inputs and intermediate products
-- Fuel consumption tracking
-
-(Not fully implemented)
-
-
-## Production Chains Available
-
-The calculator includes data for major Anno 117 production chains:
-
-**Consumer Goods:**
-- Cloth
-- Leather
-- Porridge
-- Sandals
-- Togas
-- Wine
-
-**And more being added regularly!**
-
-> **Note**: Not all production chains are implemented yet. The calculator is actively being developed with new chains added regularly.
-
----
-
-## Use Cases
-
-### Empire Planning
-- Design efficient production layouts before building
-- Calculate exact building requirements for population needs
-- Optimize resource allocation across multiple islands
-
-### Resource Management
-- Identify bottlenecks in production chains
-- Balance input/output ratios
-- Minimize waste and overproduction
-
-### Cost Optimization
-- Compare construction costs for different approaches
-- Plan maintenance resource requirements
-- Optimize for limited resources
-
-### Learning Tool
-- Understand Anno 117 production mechanics
-- Visualize complex production dependencies
-- Master optimal building ratios
-
----
-
-## Development
-
-### Project Structure
-```
-Calculator/
-├── index.html          # Main application page
-├── js/
-│   └── calculator.js   # Core calculation logic
-├── style/
-│   └── theme.css      # Visual styling
-├── productions/       # Production chain data (JSON)
-│   ├── list.json     # Master goods list
-│   └── *.json        # Individual production chainchains
-├── icons/            # Game asset icons
-└── tools/            # Development utilities
+```bash
+npm install
+npm run dev
 ```
 
-### Local Development
-1. Clone the repository
-2. Open `index.html` in a modern browser
-3. No build process required!
+浏览器打开 <http://localhost:3000>。
 
-### Adding New Production Chains
-1. Create JSON file in `productions/` directory
-2. Define inputs, outputs, times, and costs
-3. Add to `productions/list.json`
-4. Icons automatically loaded from `icons/` directory
+也可以直接双击项目目录下的 `start.bat` 一键启动；运行 `stop.bat` 停止开发服务器。
 
----
+### 使用流程
 
-## Contributing
+1. 打开页面后默认进入“存档分析”。
+2. 点击“选择文件”，上传 Anno 117 的 `.a8s` 存档。
+3. 页面会显示：
+   - 各阶级人口与住宅数
+   - 需建生产建筑、现有建筑、现有蓝图、建筑差额
+   - 按地区筛选
+   - 按商品、现有蓝图、建筑差额排序
+   - 生产力加成选项
+4. 可开启“生产力加成”，选择水渠或专家物品，结果会自动重算。
+5. 点击顶部“生产计算器”标签可进入生产链计算器。
 
-Contributions are welcome! Areas for contribution:
-- Adding missing production chains
-- Improving calculation algorithms
-- UI/UX enhancements
-- Bug fixes
-- Documentation improvements
+### 手机查看
 
----
+1. 在电脑上打开 `http://localhost:3000/`，上传存档并完成分析。
+2. 点击“发布给手机查看”，把当前结果保存到本地开发服务器。
+3. 手机通过局域网访问 `http://电脑局域网IP:3000/`，页面会自动加载已发布的结果，无需手机上有存档文件。
 
-## License
+分享数据只包含计算结果，不包含原始 `.a8s` 存档。重新发布会覆盖上一次的共享结果。
 
-This is a fan-made tool and is not affiliated with Ubisoft or Ubisoft Mainz.
+### 存档说明
 
-**All Anno 117: Pax Romana trademarks, assets, and game data are property of Ubisoft.**
+- 需求按当前有人口的住宅计算，空置或废弃住宅不计入消费需求。
+- 现有建筑只统计实际已建建筑；带蓝图标记的建筑会单独计入“现有蓝图”。
+- 建筑差额 = 需建 - 现有建筑。
+- 需求计算基于当前存档对应的阶级需求数据和游戏消费率。
 
-This calculator is provided free of charge for the Anno community.
+### 构建生产版本
 
----
+```bash
+npm run build
+```
 
-## Author
-
-**AgentQuack**
-- GitHub: [@agentquackyt](https://github.com/agentquackyt)
-- Project Repository: [Anno117Mods](https://github.com/agentquackyt/Anno117Calculator)
-
----
-
-## Support
-
-If you find this calculator helpful:
-- Star the repository
-- Report bugs or suggest features via GitHub Issues
-- Share with the Anno community
-- Join the discussion on Discord
-
----
-
-## Keywords
-
-Anno 117, Anno 117 Pax Romana, production calculator, production chain, building calculator, resource calculator, Anno calculator, Anno tools, production planner, building planner, dependency graph, production optimization, Anno 117 guide, Anno 117 helper, game calculator, strategy tool
-
----
-
-## Recent Updates
-
-- Interactive production dependency graphs
-- Aqueduct bonus calculations
-- Visual cost breakdown with icons
-- Recommended ratio feature
-- Drag and zoom graph navigation
-- About modal with feature overview
-- Persistent settings with localStorage
-
----
-
-**[Try it now at anno-calculator.org](https://anno-calculator.org/)**
+构建输出位于 `docs/` 目录。

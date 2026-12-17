@@ -1,7 +1,12 @@
-#!/usr/bin/env bun
+#!/usr/bin/env node
 
 import { readdir, readFile, writeFile } from "fs/promises";
 import { join, resolve } from "path";
+
+function color(hex: string): string {
+	const n = parseInt(hex.slice(1), 16);
+	return `\x1b[38;2;${(n >> 16) & 255};${(n >> 8) & 255};${n & 255}m`;
+}
 
 interface GoodListEntry {
 	displayName: string;
@@ -59,7 +64,7 @@ interface ChainCompatibility {
 }
 
 function formatConsoleLog(text: string, error = false): void {
-	console.log((error ? Bun.color("#dc7979", "ansi-16m") + "[Item Compatibility / ERROR] " : Bun.color("#fee5ca", "ansi-16m") + "[Item Compatibility] ") + Bun.color("#c7ad90", "ansi") + text);
+	console.log((error ? color("#dc7979") + "[Item Compatibility / ERROR] " : color("#fee5ca") + "[Item Compatibility] ") + color("#c7ad90") + text);
 }
 
 function normalizeName(value: string): string {
@@ -168,8 +173,8 @@ async function collectChainNames(productionsDir: string, filesByRegion: Record<s
 
 export default async function generateItemsList({ showList = true, devmode = true }) {
 	try {
-		const productionsDir = resolve(__dirname, "../src/assets/productions");
-		const itemsDir = resolve(__dirname, "../src/assets/data/items");
+		const productionsDir = resolve(import.meta.dirname, "../src/assets/productions");
+		const itemsDir = resolve(import.meta.dirname, "../src/assets/data/items");
 		const productionListPath = join(productionsDir, "list.json");
 		const outputPath = join(productionsDir, "item-compatibility.json");
 
