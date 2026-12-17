@@ -442,6 +442,8 @@ export async function prepareSaveAnalysis(bytes: Uint8Array): Promise<PreparedSa
         const nameEntry = island.nameGuid ? islandNames[island.nameGuid] : undefined;
         const fallbackName = `Island ${island.areaIds[0] ?? island.id}`;
         const ordinal = islandOrdinals.get(island.id) ?? 1;
+        const nameSuffixZh = ordinal === 1 ? "主岛" : `岛${chineseOrdinal(ordinal)}`;
+        const nameSuffixEn = ordinal === 1 ? "Main Island" : `Island ${ordinal}`;
 
         // Final goods consumed by the residents of this island, using the same
         // production-region mapping as the regional demand calculation.
@@ -471,8 +473,8 @@ export async function prepareSaveAnalysis(bytes: Uint8Array): Promise<PreparedSa
 
         return {
             ...island,
-            nameEn: `${island.namePlain || nameEntry?.en || fallbackName} (Island ${ordinal})`,
-            nameZh: `${island.namePlain || nameEntry?.zh || `岛屿 ${island.areaIds[0] ?? island.id}`}（岛${chineseOrdinal(ordinal)}）`,
+            nameEn: `${island.namePlain || nameEntry?.en || fallbackName} (${nameSuffixEn})`,
+            nameZh: `${island.namePlain || nameEntry?.zh || `岛屿 ${island.areaIds[0] ?? island.id}`}（${nameSuffixZh}）`,
             rootDemands: Array.from(demands.values()),
         };
     });
