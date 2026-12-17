@@ -1,0 +1,119 @@
+/* Skin picker */
+.skin-picker {
+  position: relative;
+  font-family: var(--font-family);
+}
+
+.skin-picker-button {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 0.55rem;
+  border-radius: 0.25rem;
+  background: var(--theme-color);
+  color: var(--background-accent);
+  cursor: pointer;
+  transition: background-color 0.3s;
+  user-select: none;
+}
+
+.skin-picker-button::-webkit-details-marker {
+  display: none;
+}
+
+.skin-picker-button:hover,
+.skin-picker[open] .skin-picker-button {
+  background: var(--theme-color-hover);
+}
+
+.skin-picker-button:focus-visible {
+  outline: 2px solid var(--background-accent);
+  outline-offset: 2px;
+}
+
+.skin-swatches {
+  display: inline-flex;
+  align-items: center;
+}
+
+.skin-swatches i {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(128, 128, 128, 0.45);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.skin-swatches i + i {
+  margin-left: -4px;
+}
+
+.skin-picker-button .skin-swatches i {
+  border-color: var(--background-accent);
+  box-shadow: none;
+}
+
+.skin-picker-panel {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 220px;
+  padding: 0.35rem;
+  background: var(--background-accent);
+  color: var(--theme-color-dark);
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  border-radius: 0.5rem;
+  box-shadow: 0 8px 24px rgba(var(--ink-rgb), 0.28);
+}
+
+.skin-picker-title {
+  padding: 0.15rem 0.5rem 0.3rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.skin-option {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.42rem 0.5rem;
+  border: none;
+  border-radius: 0.35rem;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.86rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.skin-option:hover,
+.skin-option:focus-visible {
+  background: rgba(var(--accent-rgb), 0.12);
+  outline: none;
+}
+
+.skin-option-name {
+  flex: 1 1 auto;
+}
+
+.skin-option[aria-checked="true"] {
+  color: var(--theme-color);
+  font-weight: 700;
+}
+
+.skin-option[aria-checked="true"]::after {
+  content: "\2713";
+  font-size: 0.8rem;
+}

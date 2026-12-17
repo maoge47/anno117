@@ -1,0 +1,112 @@
+/* Supply-route linkage & arrival alerts */
+.island-status-badge.warning {
+  color: var(--warning);
+  background: var(--warning-bg);
+}
+
+.island-badge.warning {
+  color: var(--warning);
+  background: var(--warning-bg);
+}
+
+.linkage-summary,
+.alerts-summary {
+  flex: 0 0 auto;
+  margin-bottom: 0;
+}
+
+.linkage-panel,
+.alerts-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.linkage-tools,
+.alerts-tools {
+  margin: 0 0 0.25rem;
+  flex: 0 0 auto;
+}
+
+.alerts-stock-note {
+  flex: 0 0 auto;
+  margin: 0 0 0.25rem !important;
+  padding: 0.35rem 0.55rem;
+  border-left: 3px solid var(--warning);
+  border-radius: 0.3rem;
+  background: var(--warning-bg);
+  color: var(--theme-color-dark);
+  font-size: 0.78rem !important;
+  line-height: 1.4;
+}
+
+.linkage-table td.linkage-route-cell,
+.alerts-table td.linkage-route-cell {
+  white-space: normal;
+  min-width: 150px;
+  max-width: 260px;
+  line-height: 1.35;
+}
+
+.linkage-leg-line {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--theme-color-dark);
+}
+
+.linkage-leg-meta {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 0.7rem;
+  color: var(--theme-color-dark);
+  opacity: 0.75;
+}
+
+.linkage-advice {
+  white-space: normal !important;
+  min-width: 190px;
+  max-width: 320px;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: var(--theme-color-dark);
+}
+
+.linkage-mismatch-details {
+  flex: 0 0 auto;
+}
+
+.linkage-mismatch-details .route-issues {
+  padding: 0.35rem 0.5rem;
+  max-height: 7rem;
+}
+
+.save-analysis-table tr.hidden {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .analysis-view[data-analysis-view-panel="linkage"],
+  .analysis-view[data-analysis-view-panel="alerts"] {
+    flex: none;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .linkage-panel,
+  .alerts-panel {
+    flex: none;
+    min-height: 0;
+  }
+
+  .linkage-tools .requirement-search,
+  .alerts-tools .requirement-search {
+    max-width: none;
+    flex: 1 1 100%;
+  }
+
+  .linkage-mismatch-details .route-issues {
+    max-height: none;
+  }
+}

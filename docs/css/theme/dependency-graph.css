@@ -1,0 +1,142 @@
+/* Dependency graph */
+.production-graph {
+  background-color: var(--background-accent);
+  padding: 1rem;
+  border-radius: 0.25rem;
+  border: 1px solid var(--theme-color);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.production-graph h4 {
+  margin-bottom: 0.5rem;
+  flex-shrink: 0;
+}
+
+.dependency-graph {
+  width: 100%;
+  flex: 1;
+  min-height: 200px;
+  touch-action: none;
+  -ms-touch-action: none;
+  user-select: none;
+}
+
+.cost-summary {
+  background-color: var(--background-accent);
+  padding: 0.75rem;
+  border-radius: 0.25rem;
+  border: 1px solid var(--theme-color);
+  display: flex;
+  flex-direction: row;
+  gap: 1.5rem;
+  flex-shrink: 0;
+}
+
+.cost-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.cost-item strong {
+  color: var(--theme-color);
+  font-size: 0.9rem;
+}
+
+.cost-item>span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.cost-resource {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background-color: rgba(var(--accent-rgb), 0.05);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+}
+
+.cost-tooltip {
+  position: fixed;
+  background: var(--theme-color-dark);
+  color: var(--background-accent);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.cost-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.cost-amount {
+  color: var(--theme-color-dark);
+  font-size: 1em;
+  font-weight: 500;
+}
+
+.cost-none {
+  color: var(--theme-color);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.graph-node {
+  fill: var(--background);
+  stroke: none;
+}
+
+.graph-link {
+  stroke: var(--theme-color-dark);
+  stroke-width: 2;
+}
+
+.graph-link-secondary {
+  stroke: var(--theme-color);
+  stroke-width: 1.5;
+  stroke-dasharray: 4, 2;
+}
+
+.graph-text {
+  fill: var(--theme-color-dark);
+  font-size: 0.75rem;
+}
+
+.graph-subtext {
+  fill: var(--theme-color-dark);
+  font-size: 0.7rem;
+}
+
+#dependency-graph g {
+  z-index: 10;
+}
+
+.lang-button {
+  background: var(--theme-color);
+  color: var(--background-accent);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  transition: .4s;
+}
+
+.lang-button:hover {
+  background: var(--theme-color-hover);
+  color: var(--background-accent);
+}

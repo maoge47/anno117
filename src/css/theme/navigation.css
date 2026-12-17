@@ -1,0 +1,64 @@
+/* Region Toggle */
+.region-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--background-accent);
+  border-radius: 0.25rem;
+  border: none;
+  padding: 0.25rem 0.75rem;
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-size: 1rem;
+  color: var(--theme-color-dark);
+  margin-left: auto;
+  transition: all 0.2s;
+  height: 44px;
+}
+
+.region-toggle-btn:hover {
+  background-color: var(--background);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.region-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.region-text {
+  font-weight: 600;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+/* Main tabs */
+.main-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.tab-button {
+  background: var(--background);
+  color: var(--theme-color-dark);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  transition: 0.2s;
+}
+
+.tab-button:hover {
+  background: var(--background-accent);
+}
+
+.tab-button.active {
+  background: var(--theme-color);
+  color: var(--background-accent);
+  border-color: var(--theme-color);
+}

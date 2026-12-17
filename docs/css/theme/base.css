@@ -1,0 +1,35 @@
+@font-face {
+  font-family: "NotoSerif";
+  src: url("../../assets/fonts/NotoSerif.ttf") format("truetype");
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Default skin: Roman Wine */
+  --background: #d4b89b;
+  --background-accent: #ffe9de;
+  --theme-color: #5f032e;
+  --theme-color-hover: #98064b;
+  --theme-color-dark: #19010c;
+
+  /* RGB triplets for translucent tints / shadows, derived from the skin colors */
+  --surface-rgb: 255, 233, 222;
+  --accent-rgb: 95, 3, 46;
+  --ink-rgb: 25, 1, 12;
+
+  /* Semantic status colors */
+  --danger: #b3261e;
+  --danger-bg: rgba(179, 38, 30, 0.1);
+  --danger-bg-strong: #ffe0e0;
+  --success: #2e7d32;
+  --success-bg: rgba(46, 125, 50, 0.1);
+  --warning: #b26a00;
+  --warning-bg: rgba(178, 106, 0, 0.12);
+
+  --font-family: "NotoSerif", "Tim New Roman", serif;
+}

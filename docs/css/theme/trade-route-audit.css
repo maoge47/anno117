@@ -1,0 +1,116 @@
+/* Trade route audit */
+.island-badge.neutral {
+  color: var(--theme-color-dark);
+  background: rgba(var(--ink-rgb), 0.1);
+}
+
+.island-list-item.active .island-badge.neutral {
+  color: var(--background-accent);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.route-summary {
+  flex: 0 0 auto;
+  margin-bottom: 0;
+}
+
+.route-idle-ships {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.4rem;
+  margin-bottom: 0.1rem;
+  font-size: 0.8rem;
+  color: var(--theme-color-dark);
+}
+
+.route-idle-label {
+  font-weight: 600;
+}
+
+.route-ship-chip {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 0.3rem;
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
+  background: rgba(var(--accent-rgb), 0.07);
+  font-size: 0.76rem;
+}
+
+.route-issues {
+  list-style: none;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  max-height: 6.5rem;
+  overflow-y: auto;
+}
+
+.route-issue {
+  padding: 0.3rem 0.55rem;
+  border-radius: 0.35rem;
+  border-left: 3px solid transparent;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.route-issue.warning {
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-left-color: var(--danger);
+}
+
+.route-issue.info {
+  color: var(--theme-color-dark);
+  background: rgba(var(--ink-rgb), 0.07);
+  border-left-color: rgba(var(--ink-rgb), 0.35);
+}
+
+.route-stations-table {
+  margin-bottom: 0.9rem;
+}
+
+.route-goods-cell {
+  line-height: 1.9;
+  white-space: normal;
+}
+
+.route-good {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  margin: 0 0.3rem 0.3rem 0;
+  padding: 0.08rem 0.4rem;
+  border-radius: 0.3rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  color: var(--theme-color-dark);
+}
+
+.route-good.load,
+.route-good.cargo {
+  background: rgba(var(--accent-rgb), 0.14);
+}
+
+.route-good.unload {
+  background: rgba(var(--ink-rgb), 0.09);
+}
+
+.route-slot {
+  font-size: 0.68rem;
+  opacity: 0.7;
+}
+
+.route-none {
+  font-size: 0.8rem;
+  color: var(--theme-color-dark);
+  opacity: 0.7;
+}
+
+.route-cargo-used {
+  font-size: 0.72rem;
+  opacity: 0.75;
+}

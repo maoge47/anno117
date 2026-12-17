@@ -1,0 +1,225 @@
+.island-layout {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.island-sidebar {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-right: 0.2rem;
+  align-content: start;
+}
+
+.island-list-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  width: 100%;
+  background: var(--background);
+  color: var(--theme-color-dark);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 0.4rem;
+  padding: 0.45rem 0.55rem;
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-size: 0.84rem;
+  text-align: left;
+  transition: 0.2s;
+}
+
+.island-list-item:hover {
+  background: var(--background-accent);
+}
+
+.island-list-item.active {
+  background: var(--theme-color);
+  color: var(--background-accent);
+  border-color: var(--theme-color);
+}
+
+.island-list-name {
+  font-weight: 600;
+}
+
+.island-list-meta {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+.island-list-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.1rem;
+}
+
+.island-badge {
+  display: inline-block;
+  padding: 0.05rem 0.35rem;
+  border-radius: 0.25rem;
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.island-badge.shortage {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.island-badge.surplus {
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+.island-list-item.active .island-badge.shortage {
+  color: #ffe0dc;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.island-list-item.active .island-badge.surplus {
+  color: #dcf7de;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.island-detail {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.island-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.island-detail-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  flex: 0 0 auto;
+}
+
+.island-detail-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.5rem;
+}
+
+.island-detail-title strong {
+  font-size: 1rem;
+  color: var(--theme-color);
+}
+
+.island-detail-meta {
+  font-size: 0.78rem;
+  color: var(--theme-color-dark);
+}
+
+.island-detail-badges {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.island-tools {
+  margin: 0 0 0 auto;
+  flex: 0 0 auto;
+}
+
+.island-table-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding-right: 0.2rem;
+}
+
+.island-balance-table td.island-status-cell {
+  white-space: nowrap;
+}
+
+.island-status-badge {
+  display: inline-block;
+  padding: 0.05rem 0.4rem;
+  border-radius: 0.25rem;
+  font-size: 0.72rem;
+}
+
+.island-status-badge.shortage {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.island-status-badge.surplus {
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+.island-status-badge.balanced {
+  color: var(--theme-color-dark);
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.island-advice {
+  white-space: normal !important;
+  min-width: 160px;
+  max-width: 300px;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: var(--theme-color-dark);
+}
+
+.island-balance-table td.island-local-build {
+  white-space: nowrap;
+}
+
+.logistics-params {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  margin: 0.5rem 0;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid rgba(var(--ink-rgb), 0.12);
+  border-radius: 0.4rem;
+  background: rgba(255, 255, 255, 0.15);
+  font-size: 0.8rem;
+  color: var(--theme-color-dark);
+}
+
+.logistics-params-title {
+  font-weight: 600;
+}
+
+.logistics-params label {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.logistics-params input {
+  width: 5.2rem;
+  padding: 0.2rem 0.35rem;
+  border: 1px solid rgba(var(--ink-rgb), 0.2);
+  border-radius: 0.25rem;
+  background: var(--background-accent);
+  color: var(--theme-color-dark);
+  font-family: var(--font-family);
+  font-size: 0.78rem;
+}
+
+.logistics-warning {
+  color: var(--danger);
+  font-weight: 600;
+}

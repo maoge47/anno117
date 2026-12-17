@@ -1,0 +1,225 @@
+/* Responsive */
+@media (max-width: 768px) {
+
+  /* Mobile layout: sticky header, scrollable main */
+  body {
+    display: block;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0.75rem;
+    gap: 0.75rem;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    justify-content: space-between;
+  }
+
+  header img {
+    height: 2rem;
+  }
+
+  header h1 {
+    display: none;
+    /* Hide h1 on mobile */
+  }
+
+  .region-toggle-btn {
+    padding: 0.2rem 0.45rem;
+    gap: 0.3rem;
+    font-size: 0.85rem;
+    height: 40px;
+  }
+
+  .region-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .skin-picker-button {
+    height: 40px;
+    padding: 0 0.45rem;
+  }
+
+  .lang-button {
+    padding: 0.45rem 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  /* Stack calculator layout on mobile - no internal scrolling */
+  .calculator-section {
+    flex-direction: column;
+    overflow: visible;
+    height: auto;
+  }
+
+  .calculator-toolbar {
+    justify-content: flex-start;
+  }
+
+  .calculator-layout {
+    grid-template-columns: 1fr;
+    overflow: visible;
+    height: auto;
+  }
+
+  .calculator-content.two-column {
+    flex-direction: column;
+    overflow: visible;
+    height: auto;
+  }
+
+  .production-column,
+  .graph-column {
+    min-height: 0;
+    overflow: visible;
+    height: auto;
+    flex: none;
+  }
+
+  .production-graph {
+    min-height: 50dvh;
+    height: 50dvh;
+  }
+
+  /* Readability: stacked controls and full-width inputs/buttons */
+  .calculator-header h3 {
+    font-size: 1rem;
+  }
+
+  .production-command-deck {
+    padding: 0.6rem;
+  }
+
+  .production-rate-inline {
+    align-items: stretch;
+  }
+
+  .production-rate-inline label {
+    width: 100%;
+  }
+
+  .production-rate-inline input[type="number"] {
+    width: 100%;
+  }
+
+  .recommend-button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .modifier-toggle-row {
+    justify-content: flex-start;
+  }
+
+  .modifier-toggle-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .modifier-toggle-btn img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .production-grid.compact-grid {
+    grid-template-columns: repeat(auto-fill, 70px);
+  }
+
+  .production-card {
+    width: 70px;
+    height: 70px;
+  }
+
+  .production-card-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .production-card-name,
+  .production-card-time,
+  .production-card-count {
+    font-size: 0.5rem;
+  }
+
+  #goods-search {
+    width: 100%;
+  }
+
+  .production-info {
+    padding: 0.75rem;
+  }
+
+  main {
+    flex-grow: 1;
+    height: auto;
+    overflow: auto;
+  }
+
+  html,
+  body {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    height: 100%;
+  }
+
+  /* Save analysis: natural page scroll on small screens */
+  .save-analysis-page {
+    flex: none;
+    height: auto;
+    overflow: visible;
+  }
+
+  .save-analysis-results,
+  .analysis-view,
+  .analysis-view[data-analysis-view-panel="overview"] {
+    flex: none;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .requirement-scroll {
+    overflow: visible;
+  }
+
+  .requirement-scroll .save-analysis-table-wrap {
+    overflow-x: auto;
+  }
+
+  .island-table-scroll {
+    overflow-x: auto;
+    overflow-y: visible;
+  }
+
+  .requirement-scroll .save-analysis-table th,
+  .island-table-scroll .save-analysis-table th {
+    position: static;
+  }
+
+  .island-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .island-sidebar {
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: visible;
+    padding-bottom: 0.25rem;
+  }
+
+  .island-list-item {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 150px;
+  }
+
+  .island-tools {
+    margin-left: 0;
+  }
+
+  .save-help-body {
+    width: min(90vw, 420px);
+  }
+}

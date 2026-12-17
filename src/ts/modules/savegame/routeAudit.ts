@@ -1,5 +1,5 @@
-import type { TradeRouteInfo, TradeShipInfo } from "./saveParser";
-import { PLAYER_PROFILE } from "./saveParser";
+import type { TradeRouteInfo, TradeShipInfo } from "./saveTypes";
+import { PLAYER_PROFILE } from "./saveTypes";
 
 export interface LocalizedName {
     en: string;

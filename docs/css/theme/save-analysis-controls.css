@@ -1,0 +1,329 @@
+.region-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.region-filter-button {
+  background: var(--background);
+  color: var(--theme-color-dark);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  transition: 0.2s;
+}
+
+.region-filter-button:hover {
+  background: var(--background-accent);
+}
+
+.region-filter-button.active {
+  background: var(--theme-color);
+  color: var(--background-accent);
+  border-color: var(--theme-color);
+}
+
+.save-analysis-region-summary {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 0.9rem;
+  color: var(--theme-color-dark);
+}
+
+.productivity-panel {
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  border: 1px solid rgba(var(--ink-rgb), 0.12);
+  border-radius: 0.4rem;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.productivity-panel h3 {
+  margin-top: 0 !important;
+  margin-bottom: 0.5rem !important;
+  font-size: 0.95rem !important;
+}
+
+.productivity-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  margin-bottom: 0.6rem;
+}
+
+.productivity-option {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  color: var(--theme-color-dark);
+  cursor: pointer;
+}
+
+.productivity-option input:disabled + span {
+  opacity: 0.5;
+}
+
+.productivity-items {
+  border-top: 1px dashed rgba(var(--ink-rgb), 0.15);
+  padding-top: 0.5rem;
+}
+
+.productivity-items-label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--theme-color-dark);
+  margin-bottom: 0.35rem;
+}
+
+.productivity-items-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.8rem;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.productivity-item-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.76rem;
+  color: var(--theme-color-dark);
+  cursor: pointer;
+}
+
+.share-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.75rem 0;
+}
+
+.publish-button {
+  background: var(--theme-color);
+  color: var(--background-accent);
+  border: none;
+  border-radius: 0.25rem;
+  padding: 0.45rem 0.85rem;
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-size: 0.85rem;
+  transition: 0.2s;
+}
+
+.publish-button:hover {
+  background: var(--theme-color-hover);
+}
+
+.publish-status {
+  font-size: 0.8rem;
+  color: var(--theme-color-dark);
+}
+
+.save-analysis-upload {
+  margin: 0.75rem 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px dashed rgba(var(--ink-rgb), 0.2);
+  border-radius: 0.4rem;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.save-analysis-upload input {
+  font-family: var(--font-family);
+  font-size: 0.85rem;
+  color: var(--theme-color-dark);
+}
+
+.save-analysis-upload input::file-selector-button {
+  background: var(--theme-color);
+  color: var(--background-accent);
+  border: none;
+  border-radius: 0.25rem;
+  padding: 0.4rem 0.8rem;
+  margin-right: 0.75rem;
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-size: 0.85rem;
+  transition: 0.2s;
+}
+
+.save-analysis-upload input::file-selector-button:hover {
+  background: var(--theme-color-hover);
+}
+
+.save-analysis-status {
+  margin: 0.75rem 0;
+  min-height: 1.2em;
+  color: var(--theme-color-dark);
+}
+
+.save-analysis-status.error {
+  color: var(--danger);
+}
+
+.save-analysis-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.save-analysis-card {
+  flex: 1 1 130px;
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.35rem;
+  background: var(--background);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.save-analysis-card span {
+  font-size: 0.78rem;
+  color: var(--theme-color-dark);
+}
+
+.save-analysis-card strong {
+  font-size: 1.2rem;
+  color: var(--theme-color);
+}
+
+.requirement-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.requirement-search {
+  flex: 1 1 220px;
+  max-width: 320px;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid rgba(var(--ink-rgb), 0.2);
+  border-radius: 0.3rem;
+  background: var(--background-accent);
+  color: var(--theme-color-dark);
+  font-family: var(--font-family);
+  font-size: 0.85rem;
+}
+
+.requirement-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.requirement-filter-button {
+  background: var(--background);
+  color: var(--theme-color-dark);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 0.3rem;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-size: 0.82rem;
+  transition: 0.2s;
+}
+
+.requirement-filter-button:hover {
+  background: var(--background-accent);
+}
+
+.requirement-filter-button.active {
+  background: var(--theme-color);
+  color: var(--background-accent);
+  border-color: var(--theme-color);
+}
+
+.requirement-empty {
+  margin-top: 0.5rem;
+}
+
+.save-analysis-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+.save-analysis-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.save-analysis-table th,
+.save-analysis-table td {
+  padding: 0.3rem 0.45rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.save-analysis-table th {
+  background: var(--background);
+  color: var(--theme-color-dark);
+  font-weight: 600;
+}
+
+.save-analysis-table .num {
+  text-align: right;
+}
+
+.save-analysis-table td.existing-cell,
+.save-analysis-table td.planned-cell {
+  white-space: normal;
+  min-width: 130px;
+}
+
+.existing-by-island {
+  margin-top: 0.15rem;
+  max-width: 240px;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: var(--theme-color-dark);
+  opacity: 0.75;
+}
+
+/* In the building table the breakdown must line up with the number above it. */
+.save-analysis-table td.existing-cell .existing-by-island,
+.save-analysis-table td.planned-cell .existing-by-island {
+  width: 100%;
+  max-width: 100%;
+}
+
+.save-analysis-table .difference-shortage {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.save-analysis-table .difference-surplus {
+  color: var(--success);
+}
+
+.save-analysis-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.save-analysis-table th.sortable:hover {
+  color: var(--theme-color);
+}
+
+.sort-indicator {
+  margin-left: 0.25rem;
+  font-size: 0.75em;
+  opacity: 0.75;
+}
+
+.save-analysis-note {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-top: 1rem;
+  color: var(--theme-color-dark);
+}

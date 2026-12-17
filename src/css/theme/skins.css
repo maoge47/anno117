@@ -1,0 +1,82 @@
+/* ===== Skins ===== */
+:root[data-skin="olive"] {
+  --background: #cdc7a6;
+  --background-accent: #f7f2df;
+  --theme-color: #4a5a2a;
+  --theme-color-hover: #667a3c;
+  --theme-color-dark: #1a2010;
+  --surface-rgb: 247, 242, 223;
+  --accent-rgb: 74, 90, 42;
+  --ink-rgb: 26, 32, 16;
+}
+
+:root[data-skin="mare"] {
+  --background: #b7c9d8;
+  --background-accent: #f0f6fb;
+  --theme-color: #14416b;
+  --theme-color-hover: #1f5f99;
+  --theme-color-dark: #071a2c;
+  --surface-rgb: 240, 246, 251;
+  --accent-rgb: 20, 65, 107;
+  --ink-rgb: 7, 26, 44;
+}
+
+:root[data-skin="purple"] {
+  --background: #c9bcd2;
+  --background-accent: #f6f0fa;
+  --theme-color: #4b2168;
+  --theme-color-hover: #6e3794;
+  --theme-color-dark: #190a26;
+  --surface-rgb: 246, 240, 250;
+  --accent-rgb: 75, 33, 104;
+  --ink-rgb: 25, 10, 38;
+}
+
+:root[data-skin="marble"] {
+  --background: #dedad2;
+  --background-accent: #fbfaf7;
+  --theme-color: #2f4858;
+  --theme-color-hover: #44687f;
+  --theme-color-dark: #141d24;
+  --surface-rgb: 251, 250, 247;
+  --accent-rgb: 47, 72, 88;
+  --ink-rgb: 20, 29, 36;
+}
+
+:root[data-skin="nocturne"] {
+  color-scheme: dark;
+  --background: #1b1a22;
+  --background-accent: #272531;
+  --theme-color: #e0b25c;
+  --theme-color-hover: #f0c877;
+  --theme-color-dark: #f2e8d5;
+  --surface-rgb: 39, 37, 49;
+  --accent-rgb: 224, 178, 92;
+  --ink-rgb: 0, 0, 0;
+  --danger: #ff8a80;
+  --danger-bg: rgba(255, 138, 128, 0.16);
+  --danger-bg-strong: #4a1f1c;
+  --success: #81c784;
+  --success-bg: rgba(129, 199, 132, 0.16);
+  --warning: #ffd27a;
+  --warning-bg: rgba(255, 210, 122, 0.16);
+}
+
+:root[data-skin="nocturne"] header {
+  background-color: #0e0d13;
+  color: #f2e8d5;
+}
+
+:root[data-skin="nocturne"] ::-webkit-scrollbar-thumb {
+  background: #4a4757;
+}
+
+:root[data-skin="nocturne"] .island-list-item.active .island-badge.shortage {
+  color: #6b140e;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+:root[data-skin="nocturne"] .island-list-item.active .island-badge.surplus {
+  color: #1b4d20;
+  background: rgba(255, 255, 255, 0.5);
+}

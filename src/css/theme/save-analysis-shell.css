@@ -1,0 +1,231 @@
+/* Save analysis */
+.save-analysis-page {
+  background: var(--background-accent);
+  border-radius: 0.5rem;
+  box-shadow: 0 8px 32px rgba(var(--ink-rgb), 0.15);
+  padding: 0.9rem 1.1rem;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  overflow: hidden;
+}
+
+.save-analysis-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  flex: 0 0 auto;
+}
+
+.save-analysis-toolbar .save-analysis-upload {
+  margin: 0;
+  padding: 0.3rem 0.5rem;
+}
+
+.save-analysis-toolbar .share-controls {
+  margin: 0;
+}
+
+.save-analysis-toolbar .save-analysis-status {
+  margin: 0;
+  min-height: 0;
+  font-size: 0.82rem;
+}
+
+.save-analysis-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  flex: 0 0 auto;
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.12);
+  padding-bottom: 0.45rem;
+}
+
+.save-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.subtab-button {
+  background: var(--background);
+  color: var(--theme-color-dark);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-size: 0.86rem;
+  transition: 0.2s;
+}
+
+.subtab-button:hover {
+  background: var(--background-accent);
+}
+
+.subtab-button.active {
+  background: var(--theme-color);
+  color: var(--background-accent);
+  border-color: var(--theme-color);
+}
+
+.save-help {
+  margin-left: auto;
+  position: relative;
+  font-size: 0.8rem;
+  color: var(--theme-color-dark);
+}
+
+.save-help > summary {
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 0.3rem;
+  background: var(--background);
+  list-style: none;
+}
+
+.save-help > summary::-webkit-details-marker {
+  display: none;
+}
+
+.save-help[open] > summary {
+  background: var(--theme-color);
+  color: var(--background-accent);
+}
+
+.save-help-body {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.3rem);
+  z-index: 20;
+  width: min(540px, 82vw);
+  background: var(--background-accent);
+  border: 1px solid rgba(var(--ink-rgb), 0.15);
+  border-radius: 0.4rem;
+  padding: 0.6rem 0.75rem;
+  box-shadow: 0 8px 24px rgba(var(--ink-rgb), 0.18);
+}
+
+.save-help-body p {
+  margin: 0 0 0.5rem !important;
+  font-size: 0.8rem !important;
+  line-height: 1.45;
+}
+
+.save-help-body p:last-child {
+  margin-bottom: 0 !important;
+}
+
+.save-analysis-results {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.analysis-view {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.analysis-view[data-analysis-view-panel="overview"] {
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.save-analysis-page h2 {
+  color: var(--theme-color);
+  font-size: 1.35rem;
+  margin: 0 0 0.5rem;
+}
+
+.save-analysis-page p {
+  line-height: 1.5;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--theme-color-dark);
+}
+
+.save-analysis-page h3 {
+  color: var(--theme-color);
+  font-size: 1.05rem;
+  margin-top: 0.7rem;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--theme-color);
+}
+
+.requirement-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding-right: 0.2rem;
+}
+
+.requirement-scroll .save-analysis-table-wrap {
+  overflow: visible;
+  margin-bottom: 0.75rem;
+}
+
+.requirement-scroll .save-analysis-table th,
+.island-table-scroll .save-analysis-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.collapsible-panel {
+  flex: 0 0 auto;
+  border: 1px solid rgba(var(--ink-rgb), 0.12);
+  border-radius: 0.4rem;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.collapsible-panel > summary {
+  cursor: pointer;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.84rem;
+  color: var(--theme-color-dark);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.collapsible-panel > summary::-webkit-details-marker {
+  display: none;
+}
+
+.collapsible-panel > summary::before {
+  content: "▸";
+  font-size: 0.72rem;
+  opacity: 0.8;
+}
+
+.collapsible-panel[open] > summary::before {
+  content: "▾";
+}
+
+.collapsible-panel .productivity-panel {
+  margin: 0;
+  border: none;
+  border-top: 1px dashed rgba(var(--ink-rgb), 0.15);
+  border-radius: 0 0 0.4rem 0.4rem;
+  background: transparent;
+}
+
+.collapsible-panel .logistics-params {
+  margin: 0;
+  border: none;
+  border-top: 1px dashed rgba(var(--ink-rgb), 0.15);
+  border-radius: 0 0 0.4rem 0.4rem;
+  background: transparent;
+}
